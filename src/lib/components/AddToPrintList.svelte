@@ -13,6 +13,7 @@
 	import ConfirmDialog from "./ConfirmDialog.svelte";
 	import Button from "#lib/ui/Button.svelte";
 	import Input from "#lib/ui/Input.svelte";
+	import Loading from "#lib/ui/Loading.svelte";
 	import Row from "#lib/ui/Row.svelte";
 	import Select from "#lib/ui/Select.svelte";
 
@@ -57,8 +58,9 @@
 	);
 
 	// every opening starts afresh, once the lists are known: an existing list when there is one
-	// (a new list only by choice), the first of them, no name typed
-	let prepared = false;
+	// (a new list only by choice), the first of them, no name typed; the choices appear only then,
+	// so nothing typed before the lists arrive is wiped by this
+	let prepared = $state(false);
 	$effect(() => {
 		if (!open) {
 			prepared = false;
@@ -114,37 +116,42 @@
 	bind:open
 	title={i18n.t("printing.addTo.title")}
 	confirmLabel={i18n.t("printing.addTo.confirm")}
+	confirmDisabled={!prepared}
 	onconfirm={confirm}
 >
 	<div class="space-y-3" data-testid="add-to-list-dialog">
-		{#if candidates.length > 0}
+		{#if !prepared}
+			<Loading size="md" />
+		{:else}
+			{#if candidates.length > 0}
+				<Row wrap={false} align="center" as="label">
+					<input type="radio" class="radio" value="existing" bind:group={target} />
+					<span>{i18n.t("printing.addTo.existing")}</span>
+				</Row>
+				<Select
+					bind:value={listId}
+					disabled={target !== "existing"}
+					data-testid="add-to-list-select"
+				>
+					{#each candidates as l (l.id)}
+						<option value={l.id}>
+							{l.name} ({i18n.t("printing.lists.count", { count: l.count })})
+						</option>
+					{/each}
+				</Select>
+			{/if}
 			<Row wrap={false} align="center" as="label">
-				<input type="radio" class="radio" value="existing" bind:group={target} />
-				<span>{i18n.t("printing.addTo.existing")}</span>
+				<input type="radio" class="radio" value="new" bind:group={target} />
+				<span>{i18n.t("printing.addTo.create")}</span>
 			</Row>
-			<Select
-				bind:value={listId}
-				disabled={target !== "existing"}
-				data-testid="add-to-list-select"
-			>
-				{#each candidates as l (l.id)}
-					<option value={l.id}>
-						{l.name} ({i18n.t("printing.lists.count", { count: l.count })})
-					</option>
-				{/each}
-			</Select>
+			<Input
+				placeholder={proposed}
+				bind:value={newName}
+				disabled={target !== "new"}
+				maxlength={80}
+				aria-label={i18n.t("printing.addTo.newName")}
+				data-testid="add-to-list-name"
+			/>
 		{/if}
-		<Row wrap={false} align="center" as="label">
-			<input type="radio" class="radio" value="new" bind:group={target} />
-			<span>{i18n.t("printing.addTo.create")}</span>
-		</Row>
-		<Input
-			placeholder={proposed}
-			bind:value={newName}
-			disabled={target !== "new"}
-			maxlength={80}
-			aria-label={i18n.t("printing.addTo.newName")}
-			data-testid="add-to-list-name"
-		/>
 	</div>
 </ConfirmDialog>

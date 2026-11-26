@@ -216,7 +216,21 @@ test.describe.serial("print lists", () => {
 		await rows.nth(0).click({ modifiers: ["Control"] });
 		await rows.nth(1).click({ modifiers: ["Control"] });
 		await expect(page).toHaveURL(/\/patrons(\?.*)?$/);
+		// the choices wait for the lists: a name typed before they arrive was wiped and the choice
+		// switched to an existing list when they came (a busy server, a fast operator)
+		const { promise: held, resolve: release } = Promise.withResolvers<undefined>();
+		const hold = (url: URL): boolean => url.pathname.startsWith("/_app/remote/");
+		await page.route(hold, async (route) => {
+			await held;
+			await route.continue();
+		});
 		await page.getByTestId("add-to-list").click();
+		await expect(page.getByTestId("add-to-list-dialog")).toBeVisible();
+		await expect(page.getByTestId("add-to-list-dialog").getByRole("radio")).toHaveCount(0);
+		await expect(page.getByTestId("add-to-list-name")).toHaveCount(0);
+		release(undefined);
+		// the held calls go on before the route is taken away
+		await page.unrouteAll({ behavior: "wait" });
 		await page.getByTestId("add-to-list-dialog").getByRole("radio").last().check();
 		await page.getByTestId("add-to-list-name").fill(`Dal filtro ${tagOf(page)}`);
 		await page.getByTestId("confirm-button").click();
