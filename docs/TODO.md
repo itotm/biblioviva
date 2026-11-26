@@ -56,6 +56,11 @@ list is cleared at a release, and a new one takes the next.
   built.
 - [x] **19. Right-to-left languages**: Q167 and Q169 answered (the phase waits for the SVAR grid; the two defects of
   non-Latin names fixed now, 9.69); the other questions of `docs/studies/rtl.md` wait with the phase.
+- [x] **20. The public repository's settings** (9.36): the ruleset on `main` (no force-push, no deletion) and the
+  topics.
+- [ ] **21. The five timed tasks** (9.3): checkout, check-in, a book added by its ISBN, a student enrolled with the
+  photo, a class's cards printed, each done by two members of the staff and timed; the times and what got in the way
+  sent to the agent for the fixes.
 
 ## Steps left for 0.9.0, in the order of the plan
 
@@ -80,10 +85,10 @@ list is cleared at a release, and a new one takes the next.
   Amministrazione (first steps, 25 guides, 13 screens) and Aiuto are written, Aiuto in English too; left: the owner's
   reading; reviewed against the code and reviewed again for the text (the four sections, IT and EN); English mirrors written;
   `docs:shots` takes every picture in the three windows and both languages (310 a language: 118 computer, 94
-  tablet, 98 phone), none missing; `bun run manual:pdf` prints the manual; left: attaching the PDFs to each release.
-- [ ] 9.36 The public repository from a snapshot, the start of the public beta (ADR-048): READMEs with the status, what
-  BiblioViva does and does not do, Tailscale and the phone optional, the commands; the home page's beta notice; the
-  original logo back in `docs/reference/branding/` (C2PA stripped). Left: the archive, the snapshot, the settings.
+  tablet, 98 phone), none missing; `bun run manual:pdf` prints the manual (the Pages workflow prints it for the site);
+  left: attaching the PDFs to each release (a step of `publish` on a tag).
+- [x] 9.36 The public repository from a snapshot, the start of the public beta (ADR-048): the archive, the snapshot,
+  the image, GitHub Pages on `docs.biblioviva.org`, the security alerts, the ruleset on `main`, the topics.
 - [x] 9.42 What the documentation showed: demo data removed keeping the classes, labels and class cards marked
   printed, the segnatura edited by hand puts the spine band back to print, the accounts not imported without a confirmation, one
   name per account.
@@ -98,7 +103,9 @@ list is cleared at a release, and a new one takes the next.
   the GitHub link and the Project column (`ONLINE.docs`, `ONLINE.repo`); `site:check` (in `bun run ci`), the figure
   switch Computer / Tablet / Telefono and the manual's PDFs are in; left: the Italian pictures in `bun run ci`, the
   Lighthouse checks of the acceptance.
-- [ ] 9.3 Accessibility and UX review pass.
+- [ ] 9.3 Accessibility and UX review pass: the code side of WCAG 2.2 AA is done (9.54); left: the heuristic evaluation
+  of every area, the microcopy review of every string (IT and EN) and the screenshot review at 412 and 1280 px
+  (agent); the checks by hand (owner's check 15) and the five timed tasks (owner's check 21).
 - [x] 9.54 Accessibility to WCAG 2.2 AA: the six open gaps of the audit, axe on more states, a reflow check (Q147).
 - [ ] 9.55 `publiccode.yml`: the file and its test are in; left: the official validator and the Developers Italia listing
   after 9.36 (Q148, owner's check 16).
@@ -108,7 +115,8 @@ list is cleared at a release, and a new one takes the next.
   copies withdrawn and entered in a period (Q155).
 - [x] 9.65 MARC export and import; **Mostra tutti i libri** in the catalogue list (Q156).
 - [x] 9.66 Accessible books: high readability, CAA, audiobook, large print, tactile; a filter of the catalogue (Q157).
-- [ ] 9.4 Device checklist.
+- [ ] 9.4 Device checklist (owner): camera scanning, photo, cover with a webcam, printing on the real label stock
+  and card sheets, in Chromium at the computer's and the phone's size; results in STATUS.md.
 - [x] 9.17 Public demo: running on `demo.biblioviva.org`.
 - [x] 9.40 A beep when the phone's camera reads a code (four sounds, Conferma by default, Q137).
 - [x] 9.44 Authors as "Surname, Name" in the demo data (the seed draws "Name Surname"; the segnature follow).
@@ -161,8 +169,11 @@ list is cleared at a release, and a new one takes the next.
 
 ## Housekeeping
 
-- [ ] Rounds 27–32 of 9.13 are recorded only in [STATUS.md](STATUS.md): list them in the step like the others.
-- [ ] The `[VERIFY]` items of PLAN.md (36), each resolved when its step is reached.
+- [x] Rounds 27–32 of 9.13 listed in the step like the others.
+- [ ] The `[VERIFY]` items of PLAN.md (seven), each resolved when its step is reached: the foreign school presets
+  (owner's check 10); the antivirus warning of an unsigned installer (9.61); the oldest glibc and the configuration
+  folder of the `.deb` (9.62); ODS right-to-left in LibreOffice (14.8); the hundred discs of the example
+  classification (Appendix A); the label stocks measured on the real sheet (Appendix G, 9.4).
 - [ ] EN 301 549 v4.1.1 (WCAG 2.2): once it is cited in the Official Journal of the EU and AgID updates its
   guidelines, say so in `docs/<lang>/compliance/accessibility.md` and `docs/accessibility.md` (adoption study §2.1).
 - [ ] Whether a school's accessibility statement must cover an internal tool such as BiblioViva: the AgID guidelines
