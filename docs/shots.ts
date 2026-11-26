@@ -124,7 +124,11 @@ const section = (page: Page, title: string): Locator =>
 /** Closes the "Limite di prestiti raggiunto" dialog that a full patron's card opens at the desk. */
 async function closeLimitDialog(page: Page, { t }: ShotContext): Promise<void> {
 	const dialog = page.getByRole("dialog");
-	if (await dialog.isVisible({ timeout: 1500 }).catch(() => false)) {
+	const shown = await dialog
+		.waitFor({ state: "visible", timeout: 1500 })
+		.then(() => true)
+		.catch(() => false);
+	if (shown) {
 		await dialog.getByRole("button", { name: t("common.actions.close") }).last().click();
 		await dialog.waitFor({ state: "hidden" });
 	}

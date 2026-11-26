@@ -85,11 +85,11 @@ Legend: ✅ verified from the npm registry or the official docs · ⚠️ decisi
 | Package | Version | Notes |
 |---|---|---|
 | `bun` | **1.4.5** ✅ | First Rust-based release line (1.4.0). Ships `Bun.Image`, `Bun.cron`, `Bun.password`, `node:sqlite` backup API, Temporal. Required ≥ 1.4 by adapter-bun. |
-| `svelte` | **5.58.0** ✅ | `await` in components still behind `compilerOptions.experimental.async` (required by remote functions). No Svelte 6 published. |
-| `@sveltejs/kit` | **3.4.0** ✅ | Docs: https://svelte.dev/docs/kit. Peers: vite ^8.0.12, svelte ^5.56.4, **typescript ^6**, vite-plugin-svelte ^7. |
-| `@sveltejs/adapter-bun` | **1.0.2** ✅ | Official adapter (SvelteKit 3 only, Bun ≥ 1.4). Build `bun run --bun build`, run `bun ./build`. Supports `compile` for a single executable. It builds the server with Vite and leaves the packages under `dependencies` external (`sveltekit-i18n`'s `.svelte.js` core would run uncompiled, `$state is not defined`); a build-only plugin in `vite.config.ts` bundles every package, so the image needs no node_modules (ADR-020). |
-| `@sveltejs/vite-plugin-svelte` | **7.3.1** ✅ | `runes: true` forced on project files only through `compilerOptions.runes` as a function. |
-| `vite` | **8.3.8** ✅ | Rolldown is the default bundler. |
+| `svelte` | **5.59.2** ✅ | `await` in components still behind `compilerOptions.experimental.async` (required by remote functions). No Svelte 6 published. |
+| `@sveltejs/kit` | **3.4.1** ✅ | Docs: https://svelte.dev/docs/kit. Peers: vite ^8.0.12, svelte ^5.57.1, **typescript ^6**, vite-plugin-svelte ^7. |
+| `@sveltejs/adapter-bun` | **1.0.3** ✅ | Official adapter (SvelteKit 3 only, Bun ≥ 1.4). Build `bun run --bun build`, run `bun ./build`. Supports `compile` for a single executable. It builds the server with Vite and leaves the packages under `dependencies` external (`sveltekit-i18n`'s `.svelte.js` core would run uncompiled, `$state is not defined`); a build-only plugin in `vite.config.ts` bundles every package, so the image needs no node_modules (ADR-020). |
+| `@sveltejs/vite-plugin-svelte` | **7.3.2** ✅ | `runes: true` forced on project files only through `compilerOptions.runes` as a function. |
+| `vite` | **8.4.0** ✅ | Rolldown is the default bundler. |
 | `typescript` | **6.0.3** ✅ | SvelteKit 3 peer-depends on TS 6. TS 7.0.2 (Go port) can be added later under an alias for `tsgo` (optional, Q3). |
 | `svelte-check` | **4.7.8** ✅ | |
 | `sveltekit-i18n` | **3.4.1** ✅ (runes core since 3.0.0) | i18n built for SvelteKit: JSON dictionaries, Curly parser with modifiers, per-route lazy loaders, documented per-request server instance for SSR; peer `svelte >=5`; bundles `@sveltekit-i18n/base` 3.3.2 (linear merge, ADR-019) and `parser-curly` 3.2.2 (§3.16, Q19). |
@@ -100,13 +100,13 @@ Legend: ✅ verified from the npm registry or the official docs · ⚠️ decisi
 | Package | Version | Notes |
 |---|---|---|
 | `tailwindcss`, `@tailwindcss/vite` | **4.3.5** ✅ | |
-| `@skeletonlabs/skeleton` | **5.0.5** ✅ | Design system for Tailwind 4: themes (`data-theme`), presets, typography, form styles. Documented minimums: Tailwind 4, Svelte 5, SvelteKit 2 (verified with the SvelteKit 3 RC in step 0.3). |
-| `@skeletonlabs/skeleton-svelte` | **5.0.5** ✅ (peer `svelte ^5.40`) | Functional components on **Zag.js 1.43** state machines: Dialog, Toast, Combobox, Listbox, Menu, Popover, Tooltip, Tabs, Accordion, Collapsible, Pagination, Progress, Switch, Slider, Radio/Toggle group, Tags input, File upload, Date picker, Steps, Avatar, Tree view, Rating, QR code, Carousel. |
+| `@skeletonlabs/skeleton` | **5.0.6** ✅ | Design system for Tailwind 4: themes (`data-theme`), presets, typography, form styles. Documented minimums: Tailwind 4, Svelte 5, SvelteKit 2 (verified with the SvelteKit 3 RC in step 0.3). |
+| `@skeletonlabs/skeleton-svelte` | **5.0.6** ✅ (peer `svelte ^5.40`) | Functional components on **Zag.js 1.43** state machines: Dialog, Toast, Combobox, Listbox, Menu, Popover, Tooltip, Tabs, Accordion, Collapsible, Pagination, Progress, Switch, Slider, Radio/Toggle group, Tags input, File upload, Date picker, Steps, Avatar, Tree view, Rating, QR code, Carousel. |
 | `@svar-ui/svelte-grid` | **2.7.6** ✅ | Renamed from `wx-svelte-grid`. MIT, Svelte 5, virtual scrolling, inline editing, sorting/filtering, responsive + touch, CSV export, print. Theme `Willow` (light; `WillowDark` never used). Locales: `@svar-ui/grid-locales`. Confirmed as the data-table choice in §3.19. |
-| `chart.js` | **4.6.1** ✅ | Charts for statistics (Q2 resolved: simplest and light enough when only the bar, line and doughnut controllers are registered and the chunk is lazy-loaded on report pages). Do **not** use ApexCharts (license). |
+| `chart.js` | **4.6.2** ✅ | Charts for statistics (Q2 resolved: simplest and light enough when only the bar, line and doughnut controllers are registered and the chunk is lazy-loaded on report pages). Do **not** use ApexCharts (license). |
 | `@fontsource-variable/inter`, `@fontsource-variable/jetbrains-mono` | **5.3.0** ✅ | The type of the app, the home page and the documentation (ADR-044): Inter for text, JetBrains Mono for codes, variable fonts under the SIL Open Font License 1.1, served by BiblioViva itself (hashed files, subsets by unicode range), never from another site. Print templates name their own fonts. |
-| `@lucide/svelte` | **1.76.0** ✅ (peer `svelte ^5`) | Lucide icons as Svelte components, imported per icon (`import Book from '@lucide/svelte/icons/book'`) so only used icons are bundled; no runtime fetch (works offline). Owner's choice (Q62 resolved): Lucide directly, no Iconify. |
-| `barcode-detector` ⚠️ | **3.2.4** ✅ (uses `zxing-wasm` 3.1.6) | Camera scanning (EAN-13 ISBN, Code 128 new cards/items, Code 39 legacy cards/labels). Ponyfill of the BarcodeDetector API; native API is unusable on iOS/Firefox/Windows. Alternative `@zxing/browser` 0.2.1 (Q5). |
+| `@lucide/svelte` | **1.81.0** ✅ (peer `svelte ^5`) | Lucide icons as Svelte components, imported per icon (`import Book from '@lucide/svelte/icons/book'`) so only used icons are bundled; no runtime fetch (works offline). Owner's choice (Q62 resolved): Lucide directly, no Iconify. |
+| `barcode-detector` ⚠️ | **3.2.5** ✅ (uses `zxing-wasm` 3.1.8) | Camera scanning (EAN-13 ISBN, Code 128 new cards/items, Code 39 legacy cards/labels). Ponyfill of the BarcodeDetector API; native API is unusable on iOS/Firefox/Windows. Alternative `@zxing/browser` 0.2.1 (Q5). |
 | OpenCV.js ⚠️ | official build **5.0.0**: the `js/bin/opencv.js` of the GitHub release archive `opencv-5.0.0-docs.zip` (docs.opencv.org/5.0 serves a pre-release snapshot), vendored in `src/lib/vision/vendor/` (~16.2 MB) and imported as a hashed asset, so the adapter serves it precompressed (~3.3 MB brotli) with an immutable cache header | Cover straightening (Q6, ADR-022). Types from `@techstark/opencv-js` 5.0.0-release.1 (dev dependency only). Lazy-loaded. |
 
 ### 2.3 Data
@@ -114,7 +114,7 @@ Legend: ✅ verified from the npm registry or the official docs · ⚠️ decisi
 | Package | Version | Notes |
 |---|---|---|
 | `bun:sqlite` | bundled SQLite **3.53.2** ✅ | FTS5, JSON, R*Tree enabled on Linux. WAL mode. `VACUUM INTO` for backups. |
-| `drizzle-orm` | **1.0.0-rc.5** ✅ (`rc` tag; exports `./bun-sqlite` and `./bun-sqlite/migrator`) | Owner's choice (Q4 resolved): the 1.0 release candidate the official docs default to; pinned exactly, moved to 1.0.0 when GA. |
+| `drizzle-orm` | **1.0.0-rc.5** ✅ (`rc` tag; exports `./bun-sqlite` and `./bun-sqlite/migrator`) | Owner's choice (Q4 resolved): the 1.0 release candidate the official docs default to; pinned exactly, moved to 1.0.0 when GA. Held at rc.5: rc.6 reads every mapped query with `safeIntegers`, so the integers of raw `sql` columns (counts, sums) come back as `BigInt` (50 unit tests fail); the move needs those columns typed (`.mapWith(Number)`) first. |
 | `drizzle-kit` | **1.0.0-rc.5** ✅ (`rc` tag) | `generate` migrations (v1 layout: DDL snapshots, no `journal.json`), applied at startup with `migrate()` from `drizzle-orm/bun-sqlite/migrator`. |
 
 ### 2.4 Domain libraries
@@ -135,8 +135,8 @@ Legend: ✅ verified from the npm registry or the official docs · ⚠️ decisi
 | Package | Version |
 |---|---|
 | `sv` (Svelte CLI) | **1.0.0-next.7** (`sv@next`, scaffolds SvelteKit 3) ✅ |
-| `vitest` | **5.1.1** ✅ (the `server` project in worker threads: the process pool's watchdog needs `child.channel.unref()`, missing in Bun) |
-| `@playwright/test` | **1.65.1** ✅ (E2E backbone, visual regression of print layouts; a11y via `@axe-core/playwright` **4.14.0** ✅) |
+| `vitest` | **5.1.2** ✅ (the `server` project in worker threads: the process pool's watchdog needs `child.channel.unref()`, missing in Bun) |
+| `@playwright/test` | **1.65.1** ✅ (E2E backbone, visual regression of print layouts; a11y via `@axe-core/playwright` **4.14.1** ✅) |
 | `@vitest/browser`, `@vitest/coverage-v8` | 5.1.x (same as vitest) ✅ |
 | `@vitest/ui` | 5.1.x (same as vitest; HTML report only, ADR-021) |
 | `eslint` / `eslint-plugin-svelte` | **10.15.0** / **3.24.1** ✅ |

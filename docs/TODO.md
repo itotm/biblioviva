@@ -167,6 +167,8 @@ list is cleared at a release, and a new one takes the next.
   guidelines, say so in `docs/<lang>/compliance/accessibility.md` and `docs/accessibility.md` (adoption study §2.1).
 - [ ] Whether a school's accessibility statement must cover an internal tool such as BiblioViva: the AgID guidelines
   do not say; ask AgID or a school's RTD, then update the page Accessibilità of the section Normativa.
+- [ ] Drizzle 1.0.0-rc.6 (and 1.0.0 when out): the integers of raw `sql` columns come back as `BigInt` under its
+  `safeIntegers` reads; type them with `.mapWith(Number)` first, then move (50 unit tests fail on rc.6, PLAN.md §2).
 - [ ] TypeScript 7: waits until `svelte-check` and `@sveltejs/kit` accept it (their peer range stops at 6).
 - [ ] At the next Raspberry Pi load test, measure again how long the print sheets wait with 10 users at once (the
   slowest took 60 s; the idle timeout is 120 s, [performance.md](performance.md)).
