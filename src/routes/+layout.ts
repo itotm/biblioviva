@@ -26,6 +26,7 @@ export const load: LayoutLoad = async ({ data, url }) => {
 		areaStyle: data.areaStyle,
 		photosEnabled: data.photosEnabled,
 		coversEnabled: data.coversEnabled,
+		classVisitsEnabled: data.classVisitsEnabled,
 		photosRequired: data.photosRequired,
 		codeFormats: data.codeFormats,
 		cameraSound: data.cameraSound,

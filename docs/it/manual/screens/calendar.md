@@ -12,6 +12,7 @@ permesso dei prestiti la pagina è la scheda **Calendario** del banco prestiti; 
 1. Titolo e pulsante [Nuova data](#nuova-data).
 1. [Scelta dell'anno](#scelta-dellanno).
 1. [Impostazioni e legenda](#impostazioni-e-legenda).
+1. [Orario delle visite](#orario-delle-visite): solo con le visite delle classi accese.
 1. [Mesi](#mesi).
 1. [Date da ricordare](#date-da-ricordare).
 
@@ -46,6 +47,14 @@ La legenda spiega i segni dei giorni: **Chiusura settimanale** (grigio), **Festi
 **Periodo di chiusura** (giallo) e **Data da ricordare** (numero in grassetto, colorato e sottolineato). I segni sono
 sempre accompagnati da un elenco scritto sotto il mese.
 
+## Orario delle visite
+
+Quando le visite delle classi sono accese e l'orario ha almeno una visita, sopra i mesi compare il riquadro
+**Orario delle visite**, con la frase «Le visite delle classi seguono l'orario settimanale; sotto ogni mese le visite
+annullate o spostate.» e le visite settimanali, una colonna per giorno. Lo vedono tutti gli account, che non possono
+cambiarlo da qui: l'orario lo scrive l'amministratore nella pagina [Visite](visits.md), dove è descritto. Con le visite
+spente il riquadro non c'è.
+
 ## Mesi
 
 Ogni mese ha il suo riquadro con il nome del mese e il numero dei giorni di apertura («`<n>` giorni di apertura»). Le
@@ -56,6 +65,9 @@ Sotto la griglia compaiono:
 
 - l'elenco delle chiusure del mese, con il periodo e il motivo («mar 8 dic · Immacolata»); i giorni consecutivi chiusi
   per lo stesso motivo sono riuniti su una riga;
+- le visite annullate o spostate del mese, quando le visite delle classi sono accese, con la classe, il giorno e il
+  motivo («mar 8 dic: visita annullata»); una visita spostata compare sia nel mese del giorno annullato sia in quello del
+  nuovo giorno;
 - l'elenco delle date da ricordare, descritte qui sotto.
 
 Le festività nazionali sono Capodanno, Epifania, Lunedì dell'Angelo, Festa della Liberazione, Festa del Lavoro, Festa
@@ -95,6 +107,7 @@ vedere [Segnare le chiusure nel calendario](../guides/mark-closures.md).
 
 ## Pagine correlate
 
+- [Visite](visits.md)
 - [Segnare le chiusure nel calendario](../guides/mark-closures.md)
 - [Impostare il calendario della scuola](../../admin/guides/set-the-calendar.md)
 - [Dashboard](dashboard.md)

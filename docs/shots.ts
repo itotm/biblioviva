@@ -118,6 +118,22 @@ async function action(page: Page, testid: string): Promise<void> {
 	await button.click();
 }
 
+/**
+ * The visits of the classes (step 9.70) are off in the test configuration. Their pictures are the
+ * administrator's last ones: the first switches the visits on (loans due at the visits), the last
+ * switches them off again, so no other picture shows the tab "Visite".
+ */
+async function classVisits(page: Page, on: boolean): Promise<void> {
+	await page.goto("/admin/config/circulation");
+	await waitForHydration(page);
+	await page.getByTestId("setting-circulation.classVisits.enabled").setChecked(on);
+	await page
+		.getByTestId("setting-circulation.classVisits.dueAt")
+		.selectOption(on ? "visit" : "rule");
+	await page.getByTestId("section-save").click();
+	await page.getByRole("status").first().waitFor();
+}
+
 const section = (page: Page, title: string): Locator =>
 	page.locator("section, div").filter({ has: page.getByRole("heading", { name: title }) }).last();
 
@@ -739,6 +755,42 @@ export const SHOTS: Shot[] = [
 		steps: async (page, ctx) => {
 			await missingOf(page, "D 3", "dvd");
 			await wholePage(page, ctx);
+		},
+	}),
+
+	// ---- the visits of the classes (9.70): the administrator's last pictures, in this order
+	// (`classVisits`): the first switches the visits on, the last switches them off
+	screen("circulation/visits", "admin", "/admin/config/circulation", {
+		steps: async (page) => {
+			await classVisits(page, true);
+			await page.goto("/circulation/visits");
+			await waitForHydration(page);
+			await page.getByTestId("visit-timetable").waitFor();
+			await page.waitForLoadState("networkidle");
+		},
+	}),
+	screen("circulation/visit-slot", "admin", "/circulation/visits", {
+		steps: async (page) => {
+			await action(page, "visit-slot-new");
+			const dialog = page.getByTestId("visit-slot-dialog");
+			await dialog.waitFor();
+			// the first class, every other week: the first week becomes required
+			await dialog.getByTestId("visit-slot-class").selectOption({ index: 1 });
+			await dialog.getByTestId("visit-slot-starts").fill("09:00");
+			await dialog.getByTestId("visit-slot-ends").fill("10:00");
+			await dialog.getByTestId("visit-slot-every").selectOption("2");
+		},
+		crop: "[data-testid=visit-slot-dialog]",
+	}),
+	screen("circulation/visit-desk", "admin", "/circulation/checkout?visit=1", {
+		steps: async (page) => {
+			await page.getByTestId("visit-banner").waitFor();
+			await page.getByTestId("visit-roster").waitFor();
+		},
+		after: async (page) => {
+			await page.getByTestId("visit-close").click();
+			await page.getByTestId("visit-banner").waitFor({ state: "hidden" });
+			await classVisits(page, false);
 		},
 	}),
 

@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // `/print/overdues?date=&groups=g12,teacher&pageBreak=0|1&minDays=&template=`: the overdue notices
 // (`overdue-by-class`, Appendix H), one block per group in class order, days of delay counted
-// from `date` (default today in the library's zone). `patron=<id>` prints one patron's overdue
+// from `date` (default today in the library's zone). A class with a timetable of visits enters
+// them from its first visit after the due date (step 9.70); `dueToday=1` takes the loans due
+// today too, whatever `minDays` (the list for the teacher at the end of a visit). `patron=<id>` prints one patron's overdue
 // loans instead (`overdue-patron`, every overdue loan); `sample=1` renders made-up groups (template
 // preview, visual snapshot). Permission `loans`. Printing marks nothing: "Segna solleciti
 // stampati" is an explicit action of the overdues page.
@@ -18,6 +20,7 @@ import { overdueGroupLabels } from "#lib/server/i18n/overdue-labels.js";
 import { audit } from "#lib/server/services/audit.js";
 import { libraryToday } from "#lib/server/services/calendar.js";
 import { openLoanRows } from "#lib/server/services/loan-lists.js";
+import { visitNoticeDays } from "#lib/server/services/class-visits.js";
 import { groupOverdues } from "#lib/server/services/overdues.js";
 import { requestLocale } from "#lib/i18n/server.js";
 import { printWordSource } from "#lib/server/i18n/print-word-source.js";
@@ -39,6 +42,7 @@ const querySchema = v.object({
 	patron: v.optional(textId),
 	template: v.optional(v.pipe(v.string(), v.regex(/^[a-z0-9][a-z0-9_-]*$/i))),
 	sample: v.optional(v.picklist(["1"])),
+	dueToday: v.optional(v.picklist(["1"])),
 });
 
 const html = (body: string, count: number): Response =>
@@ -86,7 +90,11 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 				words,
 			});
 		} else {
-			const groups = groupOverdues(openLoanRows(db, today, { overdueOnly: true }), {
+			const dueToday = q.dueToday === "1";
+			const rows = dueToday
+				? openLoanRows(db, today).filter((r) => r.dueDate <= today)
+				: openLoanRows(db, today, { overdueOnly: true });
+			const groups = groupOverdues(rows, {
 				today,
 				minDays:
 					q.minDays === undefined
@@ -95,6 +103,8 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 				labels,
 				locale: config.ui.locale,
 				keys: q.groups?.split(","),
+				noticeFrom: visitNoticeDays(db, config),
+				dueToday,
 			});
 			if (groups.length === 0) {
 				error(422, "no overdue loans to print");

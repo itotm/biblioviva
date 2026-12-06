@@ -6,7 +6,13 @@
 import { ServiceError } from "#lib/server/errors.js";
 import { and, asc, eq, isNull, ne, sql } from "drizzle-orm";
 import type { Db, DbOrTx } from "#lib/server/db/client.js";
-import { classGroup, classGroupLevel, patron } from "#lib/server/db/schema.js";
+import {
+	classGroup,
+	classGroupLevel,
+	classVisitSkip,
+	classVisitSlot,
+	patron,
+} from "#lib/server/db/schema.js";
 import {
 	compareGroups,
 	type ClassGroupInfo,
@@ -272,6 +278,9 @@ export function archiveGroup(db: Db, id: number, actor: AuditActor, now = new Da
 			.set({ archivedAt: now.toISOString(), updatedAt: now.toISOString() })
 			.where(eq(classGroup.id, id))
 			.run();
+		// an archived class has no visits to the library (9.70)
+		tx.delete(classVisitSkip).where(eq(classVisitSkip.classGroupId, id)).run();
+		tx.delete(classVisitSlot).where(eq(classVisitSlot.classGroupId, id)).run();
 		audit(tx, actor, "group.archive", "class_group", id, undefined, now);
 	});
 }

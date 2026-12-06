@@ -47,6 +47,7 @@ BiblioViva is a lean, self-hosted library management system for a **school libra
 | Patrons | Students (class + section) and teachers. Card with barcode (counter + check digit, Q8). Photo (ID-style) taken from a phone in a dedicated census page. Card printing from an HTML template with database placeholders. Import of students (with class and section) and teachers from the CSV exported by the school register, with a start-of-year synchronisation mode (2.6). Admin-started class upgrade. Immediate anonymization of removed students (2.9, 7.1). |
 | Circulation | Checkout by scanning the patron card (or typing a part of the name in the same field) and then the item barcodes (multiple items). Check-in. Renewals with configurable loan length and max renewals. Calendar with weekends and holidays. |
 | Calendar | The days the library is closed (weekends, holidays, breaks), which drive the due dates, and **notable dates** that the staff write for everyone: a reading in a class, the deadlines of the bookmark contest, a meeting with an author (§3.8, step 9.25, Q125). |
+| Class visits | For the schools where a class comes to the library with its teacher on fixed days (**off by default**, `circulation.classVisits`): a weekly timetable of the visits of the classes, single visits cancelled or moved, the desk working class by class, loans due at the class's visit on request, a register of the visits made (§3.8, step 9.70, Q170–Q176). |
 | Reports | Predefined queries defined in JSON files (extensible). Statistics on loans (by class and section), patrons, books. |
 | Notes | "Segnalazioni": short notes like post-its that any staff account can leave for the others and for the administrator; only the administrator archives them and puts some at the top of the dashboard (owner request, step 9.18, Q113). |
 | Roles | `admin` sees/does everything; separate operator accounts for circulation, cataloging, membership/cards (Q10). Operator accounts are defined in `config.json` and are normally shared per role (Q20); students and teachers are the only patron types and live in the database (Q11). |
@@ -360,6 +361,10 @@ Scanning is symbology-agnostic: the handheld scanner decodes both Code 39 (old l
 - Config: `calendar.weeklyClosedDays` (0 = Sunday … 6 = Saturday; default `[0, 6]`), `calendar.autoItalianHolidays` (1 Jan, 6 Jan, Easter Monday via computus, 25 Apr, 1 May, 2 Jun, 15 Aug, 1 Nov, 8 Dec, 25–26 Dec), `calendar.holidays` (explicit dates, e.g. local patron saint), `calendar.closedRanges` (e.g. Christmas break, summer closure with `reason`).
 - **Notable dates** (step 9.25, Q125) are data, not configuration: the table `calendar_event` (§4.7) holds what the staff write for everyone (a title, an optional note, one day or a period from one day to another); no types and no link to classes. They never affect due dates. Every account reads them (the page `/calendar` and the dashboard section "Prossime date"); accounts with `loans` write them.
 - Due date computation (`circulation.dueDateMode`, Koha-like): `datedue` (default: add loan days, then push to the next open day), `calendar` (count open days only), `days` (ignore calendar). `circulation.hardDueDate` (e.g. end of school year) caps every due date. Renewal extends from `today` or from the current due date (`circulation.renewFrom`).
+- **Visits of the classes** (step 9.70, Q170–Q176; `circulation.classVisits.enabled`, off by default: with it off nothing of this paragraph exists, pages and remote functions answer 404 and every due date follows the rule above). For the schools where the pupils do not come by themselves but a class comes with its teacher on fixed days. The **weekly timetable** is data, because it names classes of the database (`class_visit_slot`, §4.7): a class, a day of the week, a start and an optional end time, every week or every 2–4 weeks from a first week; a class may have several visits. A single visit is **cancelled or moved** to another day and time (`class_visit_skip`, one row per class and day, with an optional reason); a closed day of the calendar needs no row: the visit is simply not there, and it can be moved like any other. Only `admin` writes the timetable and the exceptions (Q171); every account reads them (page `/circulation/visits` for the accounts with `loans`, the box over the months of `/calendar` for all); the notable dates stay what they are (Q125). The **class upgrade** empties the timetable and the exceptions, and says so before it runs (Q172). All the arithmetic is in the pure module `#lib/shared/class-visits.ts`.
+  - **Due dates** (`circulation.classVisits.dueAt`, Q173): `rule` (default) leaves them to the loan rule; `visit` makes a loan or a renewal of a pupil whose class has a timetable due on the day of the class's next visit after the day of the loan (`visitsPerLoan`: the 2nd, 3rd or 4th one), cancelled and closed days skipped, never beyond `circulation.hardDueDate`; teachers, classes without a timetable and the import of loans keep the rule, and so does a class whose next visit is more than 400 days away. When the timetable changes the open loans keep their dates: **"Allinea le scadenze"** (admin, one class at a time, Q175) moves every open loan of the class that is not late to the visit of the class nearest to its due date, never before today, and writes a `due_change` event for each.
+  - **Late loans** (Q174): while the visits are on, a late loan of a pupil whose class has a timetable enters the overdue notices from the class's first visit after its due date — one visit missed — instead of after `overdueNotice.minDays` days; `minDays = 0` still lists every late loan.
+  - **At the desk**: `/circulation/checkout?visit=<class>` is the checkout desk with the class beside it — the pupils by name, each with the books to bring back, the late ones, what came back and what was taken today; a click chooses the pupil as a card read would, and the desk works as always (a returned book chooses its borrower, 9.52). "Stampa per l'insegnante" prints the class's loans that are late or due today (`/print/overdues?groups=g<id>&minDays=0&dueToday=1`). Opening the desk on a class writes the **register** (`class_visit`: one row per class and day, Q176); "Chiudi visita", or the daily housekeeping for the days gone, closes it with the loans and returns of the day. A class that is not on today's timetable can have a visit too.
 - School year: starts on `library.schoolYearStart` (`MM-DD`, default `09-01`). It is **only a label** (`2026/2027` stored on every loan for statistics, default date range of reports): no action is ever triggered automatically by the date (Q47); the class upgrade is started by the admin (7.1).
 - **The time zone is configuration:** `library.timezone` in `config.json` (IANA name, default `Europe/Rome`) is the single source of truth. The server never relies on the container clock's zone: "today", due dates, school-year boundaries and report date ranges are computed with `date-fns` + `@date-fns/tz` (`TZDate`) in the configured zone; the container also sets `TZ` to the same value so logs match. Clients receive ISO timestamps plus the configured zone from the server and format with `Intl.DateTimeFormat`, so a phone set to another zone still shows the library's dates. Calendar dates are stored as `YYYY-MM-DD`; timestamps as ISO-8601 UTC.
 
@@ -651,7 +656,7 @@ Indices: `(item_id) WHERE returned_at IS NULL` UNIQUE, `(patron_id, returned_at)
 
 ### 4.5 `loan_event` (audit trail of circulation)
 
-`id`, `loan_id` FK, `type` (`issue`, `renew`, `return`, `lost`, `found`, `override`, `notice_printed`), `at`, `by_user_id`, `details` (JSON: old/new due date, reason, notice group).
+`id`, `loan_id` FK, `type` (`issue`, `renew`, `return`, `lost`, `found`, `override`, `notice_printed`, `due_change`: a due date moved to a visit of the class, step 9.70), `at`, `by_user_id`, `details` (JSON: old/new due date, reason, notice group).
 
 ### 4.6 `staff_user`, `session`
 
@@ -668,6 +673,7 @@ Indices: `(item_id) WHERE returned_at IS NULL` UNIQUE, `(patron_id, returned_at)
 - `class_photo_sheet` (`id`, `class_group_id` or `print_list_id` — exactly one —, `path`, `width`, `height`, `detected_at`, `uploaded_by`, timestamps) and `class_photo_frame` (`id`, `sheet_id`, `position`, `corners` JSON, `crop_path`, `state` pending|ignored|saved, `patron_id`, `assigned_at`, `saved_at`, timestamps) — the pictures with many photos of the census and their frames (Phase 13); one frame per patron among the pictures of a class or list, checked by the service. Details in `docs/database.md`.
 - `note` (`id`, `body`, `color` yellow|pink|green|blue|orange, `pinned`, `created_by`, `created_at`, `archived_at`, `archived_by`) — the staff notes ("Segnalazioni", step 9.18, Q113): written once, never edited; archived, pinned to the dashboard, restored and deleted by the administrator only.
 - `calendar_event` (`id`, `starts_on`, `ends_on` nullable, `title`, `notes`, `created_by`, `updated_by`, timestamps) — the notable dates of the calendar (step 9.25, Q125): free text, one day or a period, no types and no classes.
+- `class_visit_slot` (`id`, `class_group_id`, `weekday` 0–6, `starts_at` and `ends_at` `HH:MM`, `every_weeks` 1–4, `starts_on` nullable, timestamps; UNIQUE(`class_group_id`, `weekday`, `starts_at`)), `class_visit_skip` (`id`, `class_group_id`, `skipped_on`, `moved_to` and `moved_starts_at` nullable, `reason`, `created_by`, `created_at`; UNIQUE(`class_group_id`, `skipped_on`)) and `class_visit` (`id`, `class_group_id`, `visited_on`, `class_label`, `school_year`, `opened_at`, `opened_by`, `closed_at`, `loans`, `returns`; UNIQUE(`class_group_id`, `visited_on`)) — the weekly timetable of the visits of the classes, the visits cancelled or moved and the register of the visits made (§3.8, step 9.70); the first two are emptied by the class upgrade, the register keeps the label the class had that day. Details in `docs/database.md`.
 - No `hold` table: reservations are not planned (Q16 resolved).
 
 Everything else (loan rules, holidays, item types, sections) is configuration, not data (§3.6).
@@ -2193,6 +2199,39 @@ Each step lists **Goal**, **Tasks**, **Deliverables**, **Acceptance criteria** a
     patrons and in the catalogue, `jose` still finds `José`; `bun run ci` green.
   - Depends on: 5.1, 9.50
 
+- [x] **9.70 Visits of the classes** (owner request, Q170–Q176; required for 0.9.0)
+  - Context: in some primary schools the pupils do not go to the library by themselves: each class comes with its
+    teacher on a fixed day of the week, gives back the books of the last visit and takes the next ones. The library
+    needs the timetable of those visits, a desk that works class by class and, when it wants, loans that last from
+    one visit to the next. Every other library keeps working as before: the feature is **off by default**
+    (`circulation.classVisits.enabled`) and with it off no page, button, due date or notice changes.
+  - Tasks: §3.8 "Visits of the classes". Configuration `circulation.classVisits` (`enabled`, `dueAt` rule|visit,
+    `visitsPerLoan` 1–4) with its settings in Administration; tables `class_visit_slot`, `class_visit_skip`,
+    `class_visit` and the loan event `due_change` (§4.7, §4.5), in the data part of the patrons; the pure module
+    `#lib/shared/class-visits.ts` (the days a class visits, the nth visit after a day) and the service
+    `services/class-visits.ts` (timetable and exceptions written by `admin`, the visits of a day, the due timetable,
+    the day a late loan enters the notices, "Allinea le scadenze", the pupils of a class at the desk, the
+    register); the due date of checkouts and renewals through `dueDateFor`; the overdue notices and their print
+    (`dueToday`); the class upgrade and the archiving of a class empty the timetable; the daily housekeeping closes
+    the visits left open. Pages: `/circulation/visits` ("Visite", a tab of the Prestiti area shown only while the
+    feature is on: the visits of today, the weekly timetable, the cancelled and moved visits, the register; the
+    administrator adds, edits and removes weekly visits, cancels or moves one, brings the due dates of a class into
+    line); the checkout desk with `?visit=<class>` (the class beside the desk, "Stampa per l'insegnante", "Chiudi
+    visita"); the timetable over the months of `/calendar` and the exceptions under theirs; "Visite di oggi" on the
+    dashboard on the days a class comes; the line of the class upgrade. The seed gives every class of the first
+    stage a weekly visit, so the demo shows the feature as soon as it is switched on.
+  - Docs: a page of the manual (the visit at the desk, the timetable, the register) and one of the administration
+    (switching the visits on, the due dates at the visits, the class upgrade), both languages; the overview of the
+    features; `docs/navigation.md`, `docs/database.md`, `docs/config-reference.md`.
+  - Acceptance: unit tests of the pure module (weekly and every-few-weeks rhythm, first week, closed days,
+    cancelled and moved visits, the nth visit) and of the service (the refusals of the timetable and of the
+    exceptions, due dates of checkouts and renewals in both modes, the hard due date, "Allinea le scadenze", the
+    notices, the register, the class upgrade); with the feature off every existing test passes unchanged;
+    Playwright (`class-visits.final.spec.ts`, it changes the shared configuration): the switch, the timetable
+    written by the administrator, a visit at the desk from the roster to "Chiudi visita", the calendar and the
+    dashboard, the phone-sized window, axe on the new page; `bun run ci` green.
+  - Depends on: 4.3, 4.6, 7.1, 9.25, 9.52, 12.5
+
 ### Phase 10 — Post-v1 extensions (Koha-inspired; each needs owner approval)
 
 - [ ] **10.1 Personal staff accounts from the admin UI** (`security.auth.mode = 'database'`: create/edit users, roles, reset password, must-change-password flag, per-user locale; config accounts keep working alongside) — Q20.
@@ -2798,6 +2837,28 @@ Each item: **question — why it matters — default used until decided (and rec
   too soon? — *Decision: yes, when less than half of the days of the loan's current period have passed; the
   warning says so and asks to confirm, or to cancel the renewal.*
 
+- [x] **Q170 — Visits of the classes (resolved, owner request; step 9.70, ADR-062):** some primary schools bring
+  each class to the library on a weekly timetable; should BiblioViva know it, and when? a) before 0.9.0, as a
+  feature that is off by default; b) after 0.9.0. — *Decision: a. A weekly timetable of its own, linked to the
+  classes of the database, rather than recurring notable dates (Q125 stays: the notable dates have no classes and
+  no types); with the switch off BiblioViva works as before.*
+- [x] **Q171 — Who writes the timetable of the visits (resolved, owner decision; step 9.70):** a) the accounts with
+  `loans`, like the notable dates; b) the administrator only. — *Decision: b; every account reads it.*
+- [x] **Q172 — The timetable at the class upgrade (resolved, owner decision; step 9.70):** a) emptied, with a
+  warning in the summary before the upgrade runs; b) kept, each class keeping its day. — *Decision: a: the
+  timetable belongs to one school year.*
+- [x] **Q173 — Loans due at the visit (resolved, owner decision; step 9.70):** a) a setting makes the loans of the
+  classes with a timetable due at the class's next visit, the default staying the loan rule; b) the loan rule
+  only. — *Decision: a (`circulation.classVisits.dueAt`, `visitsPerLoan`).*
+- [x] **Q174 — Late loans of the classes with visits (resolved, owner decision; step 9.70):** a) a loan enters the
+  overdue notices once the class has missed a visit: from its first visit after the due date; b) after
+  `overdueNotice.minDays` days as for everybody. — *Decision: a; `minDays = 0` still lists every late loan.*
+- [x] **Q175 — Open loans when the timetable changes (resolved, owner decision; step 9.70):** a) they keep their
+  due dates; b) they keep them, and a button of the administrator brings the loans of a class into line with its
+  visits. — *Decision: b ("Allinea le scadenze": the nearest visit, never before today, late loans untouched).*
+- [x] **Q176 — A register of the visits made (resolved, owner decision; step 9.70):** a) yes, with the loans and
+  returns of each visit; b) later. — *Decision: a (`class_visit`, written when the desk opens on a class).*
+
 ### Right-to-left languages (Phase 14, `docs/studies/rtl.md` §16)
 
 - [ ] **Q160 — Which right-to-left languages first?** a) Arabic and Hebrew, b) Arabic only, c) Arabic and Hebrew, then
@@ -2910,7 +2971,13 @@ Each item: **question — why it matters — default used until decided (and rec
     "overdueNotice": { "template": "overdue-by-class", "pageBreakPerGroup": false, "minDays": 5 },
     "blockIfOverdue": false,
     "hardDueDate": null,
-    "receipts": false
+    "receipts": false,
+    "classVisits": {
+      "_comment": "9.70 (Q170-Q176): the visits of the classes to the library, off by default. dueAt: rule = the days of the loan rules, visit = due at a visit of the borrower's class (visitsPerLoan: the first, the second... after the day of the loan).",
+      "enabled": false,
+      "dueAt": "rule",
+      "visitsPerLoan": 1
+    }
   },
   "calendar": {
     "weeklyClosedDays": [0, 6],

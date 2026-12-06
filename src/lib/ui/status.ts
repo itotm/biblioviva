@@ -46,6 +46,13 @@ export const CHECK_STATUS = {
 	error: { tone: "error", icon: "lost", key: "check.error" },
 } as const satisfies Record<string, StatusDef>;
 
+/** The visit of a class on a day (9.70): on the timetable, going on at the desk, closed. */
+export const VISIT_STATUS = {
+	planned: { tone: "neutral", icon: "pending", key: "visit.planned" },
+	open: { tone: "primary", icon: "visits", key: "visit.open" },
+	closed: { tone: "success", icon: "confirm", key: "visit.closed" },
+} as const satisfies Record<string, StatusDef>;
+
 /** Colour and icon of a state whose text the caller writes (a sentence, a count). */
 export type StatusLook = Omit<StatusDef, "key">;
 

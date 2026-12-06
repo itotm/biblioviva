@@ -106,6 +106,10 @@ To add a stock or a template, copy a file or a folder and edit it. The defaults 
 | `circulation.blockIfOverdue` | `false` |  |
 | `circulation.hardDueDate` | `null` |  |
 | `circulation.receipts` | `false` |  |
+| `circulation.classVisits` | object | 9.70 (Q170-Q176): the visits of the classes to the library, for the schools where a class comes with its teacher on fixed days. Off by default: nothing of them is shown and every due date follows the loan rules. |
+| `circulation.classVisits.enabled` | `false` | On, the page Visite (Prestiti area) holds the weekly timetable of the classes (data of the database, written by the administrator: a class, a day of the week, a time, every week or every few weeks; a single visit can be cancelled or moved), the loans desk works on the pupils of the class that is visiting, the dashboard lists the visits of the day and the visits made are recorded. The class upgrade empties the timetable. A late loan of a class with a timetable enters the overdue notices from the class's first visit after the due date, instead of after `overdueNotice.minDays` (a `minDays` of 0 still means every late loan). |
+| `circulation.classVisits.dueAt` | `"rule"` | `rule`: the due date follows the loan rules, as with the visits off. `visit`: the loan of a pupil whose class has a timetable is due on the day of a visit of the class; closed days and cancelled visits are skipped, `hardDueDate` still caps it, a class without a timetable and the teachers keep the loan rules. After a change of the timetable the administrator can bring the due dates of a class into line with its visits ("Allinea le scadenze"). |
+| `circulation.classVisits.visitsPerLoan` | `1` | With `dueAt: "visit"`: the visit the loan is due at, counted after the day of the loan (1 = the next visit, 2 = the one after; 1 to 4). A renewal counts the same number of visits. |
 | **`calendar`** | section |  |
 | `calendar.weeklyClosedDays` | array, e.g. `[0,6]` |  |
 | `calendar.autoItalianHolidays` | `true` |  |

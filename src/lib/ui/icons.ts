@@ -19,6 +19,7 @@ import FolderArchive from "@lucide/svelte/icons/folder-archive";
 import BookCopy from "@lucide/svelte/icons/book-copy";
 import BookDashed from "@lucide/svelte/icons/book-dashed";
 import Bookmark from "@lucide/svelte/icons/bookmark";
+import CalendarClock from "@lucide/svelte/icons/calendar-clock";
 import CalendarDays from "@lucide/svelte/icons/calendar-days";
 import CalendarHeart from "@lucide/svelte/icons/calendar-heart";
 import Camera from "@lucide/svelte/icons/camera";
@@ -141,6 +142,8 @@ export const icons = {
 	calendar: CalendarDays,
 	/** a notable date of the calendar: a reading, a deadline (9.25) */
 	calendarDate: CalendarHeart,
+	/** the visits of the classes to the library (9.70) */
+	visits: CalendarClock,
 	cameraOff: CameraOff,
 	switchCamera: SwitchCamera,
 	torch: Flashlight,

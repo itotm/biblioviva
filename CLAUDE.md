@@ -119,6 +119,15 @@ and this file must be updated.
   the class upgrade moves up (`3 B` becomes `4 B`). A patron stores `class_group_id` and `level_code`; labels and order
   always come from `#lib/shared/school.ts` or the view `patron_class`, never from string concatenation. Loans keep a
   snapshot of the class that is never rewritten. Only `admin` manages classes.
+- **Visits of the classes** (step 9.70, ADR-062, PLAN.md §3.8): **off by default**
+  (`circulation.classVisits.enabled`), and with the switch off nothing may change — no page, button, due date or
+  notice. Its pages and remote functions call `requireClassVisits()` (`#lib/server/features.ts`) after
+  `requireUser`; a page shows its parts only when `classVisitsOn()` (`#lib/ui/features.ts`). The weekly timetable
+  (`class_visit_slot`), the visits cancelled or moved (`class_visit_skip`) and the register (`class_visit`) are
+  data; only `admin` writes the timetable; the class upgrade empties it. Every date of a visit comes from the pure
+  module `#lib/shared/class-visits.ts`, and a due date from `dueDateFor` with the timetable of
+  `dueTimetable()`: never compute a visit day elsewhere. The texts of the page of the visits are the dictionary
+  `visits`, loaded only there.
 - **Barcodes** (Phase 12): formats are configuration (`barcodes.*`, token patterns): new copies `YYYY-CNNNN`, new
   cards `CNNNNNN`, both with a mod-23 check letter by default (Luhn and Damm selectable); retired and legacy formats
   (plain counters, `YYYY-NNNN`, 10-digit cards) must keep working everywhere. **Copies and cards can never be

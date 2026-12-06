@@ -143,6 +143,11 @@ prestito** e, sotto «Solleciti», **Modello dei solleciti**, **Una pagina per c
 sollecito**. L'editor «Regole per materiale» cambia una regola per un materiale (per esempio i DVD per 5
 giorni). Guida: [Impostare le regole dei prestiti](../guides/set-loan-rules.md).
 
+Il gruppo «Visite delle classi» accende le visite delle classi (**Visite delle classi**, spenta di norma) e dice dove
+scadono i loro prestiti (**Scadenza dei prestiti delle classi con visite**: **Secondo le regole di prestito** oppure
+**Alla visita della classe**) e quante visite dura un prestito (**Visite di durata del prestito**, da 1 a 4). Guida:
+[Organizzare le visite delle classi](../guides/class-visits.md).
+
 ### Calendario
 
 I giorni di chiusura: l'opzione **Festività nazionali italiane** e l'editor «Calendario della biblioteca», con i giorni di

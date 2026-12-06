@@ -18,6 +18,7 @@ Amministrazione.
 - [Cambiare una password](guides/change-a-password.md)
 - [Impostare le regole dei prestiti](guides/set-loan-rules.md)
 - [Impostare il calendario della scuola](guides/set-the-calendar.md)
+- [Organizzare le visite delle classi](guides/class-visits.md)
 - [Disattivare le foto o le copertine](guides/switch-off-photos-or-covers.md)
 - [Aggiungere una lingua](guides/add-a-language.md)
 - [Togliere i dati dimostrativi](guides/remove-demo-data.md)

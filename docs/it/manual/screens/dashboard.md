@@ -18,6 +18,7 @@ compare. L'amministratore può spegnere singole sezioni della dashboard da **Amm
 1. [Riquadri dei numeri](#riquadri-dei-numeri).
 1. [Aggiunta alla schermata Home](#aggiunta-alla-schermata-home): solo sul telefono.
 1. [Inventario in corso](#inventario-in-corso).
+1. [Visite di oggi](#visite-di-oggi): solo con le visite delle classi accese.
 1. [Prossime date](#prossime-date).
 1. [In scadenza questa settimana](#in-scadenza-questa-settimana).
 1. [Prestiti di oggi](#prestiti-di-oggi).
@@ -99,6 +100,14 @@ testo «BiblioViva si apre come un'app, a schermo intero, dall'icona sul telefon
 «Installa» oppure «Aggiungi alla schermata principale». Sul computer la sezione non compare. È un extra facoltativo:
 il banco si usa con il computer e il lettore di codici a barre.
 
+## Visite di oggi
+
+Quando le visite delle classi sono accese, nei giorni in cui viene una classe compare la sezione **Visite di oggi**, per
+chi ha il permesso dei prestiti. Elenca le classi della giornata con l'ora, lo stato (**Da fare**, **In corso** o
+**Conclusa**) e un pulsante che apre il banco sulla classe: **Apri visita**, **Continua** o **Riapri**. Il pulsante
+**Orario delle visite** apre la pagina [Visite](visits.md). Nei giorni senza visite la sezione non compare. Che cosa si fa
+al banco durante una visita è in [Seguire la visita di una classe](../guides/class-visit.md).
+
 ## Prossime date
 
 La sezione **Prossime date** elenca le date da ricordare del [Calendario](calendar.md) nei prossimi 30 giorni, le più
@@ -124,3 +133,4 @@ stessa coppia di elenchi compare in [Prestiti](checkout.md) mentre non è scelto
 - [Restituzioni](checkin.md)
 - [Segnalazioni](notes.md)
 - [Calendario](calendar.md)
+- [Visite](visits.md)

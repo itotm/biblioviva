@@ -36,6 +36,7 @@ export const NAMESPACES = [
 	"reports",
 	"notes",
 	"config",
+	"visits",
 ] as const;
 export type Namespace = (typeof NAMESPACES)[number];
 
@@ -49,6 +50,8 @@ export const NAMESPACE_ROUTES: Partial<Record<Namespace, RegExp[]>> = {
 	admin: [/^\/admin(\/|$)/, /^\/patrons\/\d+/],
 	// the first-run wizard's texts: the wizard, and the theme swatches of Aspetto (9.65)
 	setup: [/^\/setup(\/|$)/, /^\/admin(\/|$)/],
+	// the page of the visits of the classes (9.70) and its dialogs
+	visits: [/^\/circulation\/visits(\/|$)/],
 };
 
 const loaders = LOCALES.flatMap((locale) =>

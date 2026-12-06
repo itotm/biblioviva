@@ -18,6 +18,7 @@ administrator can switch individual dashboard sections off under **Administratio
 1. [Number tiles](#number-tiles).
 1. [Add to the Home screen](#add-to-the-home-screen): phone only.
 1. [Stocktaking in progress](#stocktaking-in-progress).
+1. [Today's visits](#todays-visits): only with the visits of the classes switched on.
 1. [Upcoming dates](#upcoming-dates).
 1. [Due this week](#due-this-week).
 1. [Today's loans](#todays-loans).
@@ -98,6 +99,14 @@ the section in that browser. In Firefox the section points to the browser's ⋮ 
 to Home screen”. On the computer the section does not appear. It is an optional extra: the desk is used with the
 computer and the barcode scanner.
 
+## Today's visits
+
+When the visits of the classes are switched on, on the days when a class comes the **Today's visits** section appears,
+for whoever has the loans permission. It lists the classes of the day with the time, the state (**To come**, **Under
+way** or **Closed**) and a button that opens the desk on the class: **Open visit**, **Continue** or **Reopen**. The
+**Visit timetable** button opens the [Visits](visits.md) page. On days with no visits the section does not appear. What
+is done at the desk during a visit is in [Follow the visit of a class](../guides/class-visit.md).
+
 ## Upcoming dates
 
 The **Upcoming dates** section lists the dates to remember from the [Calendar](calendar.md) in the next 30 days,
@@ -123,3 +132,4 @@ same pair of lists appears in [Loans](checkout.md) while no patron is chosen.
 - [Returns](checkin.md)
 - [Notes](notes.md)
 - [Calendar](calendar.md)
+- [Visits](visits.md)

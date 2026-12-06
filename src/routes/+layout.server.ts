@@ -33,6 +33,8 @@ export const load: LayoutServerLoad = async ({ locals, url }) => {
 		/** Patron photos and book covers at all (`photos.enabled`, `covers.enabled`, 9.38). */
 		photosEnabled: getConfig().photos.enabled,
 		coversEnabled: getConfig().covers.enabled,
+		/** The visits of the classes to the library (`circulation.classVisits.enabled`, 9.70). */
+		classVisitsEnabled: getConfig().circulation.classVisits.enabled,
 		/** Whether missing patron photos are pointed out (`photos.required`, 9.13 round 3). */
 		photosRequired: getConfig().photos.enabled && getConfig().photos.required,
 		/** The formats of copy barcodes and card numbers: the browser recognises codes with them (Phase 12). */

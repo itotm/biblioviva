@@ -1,0 +1,109 @@
+{
+	"page": {
+		"add": "Add visit",
+		"exception": "Cancel or move a visit",
+		"align": "Align due dates"
+	},
+	"timetable": {
+		"dueNext": "The loans of the pupils of these classes are due at the class's next visit.",
+		"dueNth": "The loans of the pupils of these classes are due at the {{nth}} visit of the class after the loan.",
+		"nth2": "second",
+		"nth3": "third",
+		"nth4": "fourth",
+		"emptyTitle": "No visits on the timetable",
+		"emptyAdmin": "Add the visits of the classes with \"Add visit\".",
+		"emptyReader": "The visit timetable is written by the administrator."
+	},
+	"slot": {
+		"newTitle": "New weekly visit",
+		"editTitle": "Edit weekly visit",
+		"class": "Class",
+		"classChoose": "Choose the class",
+		"weekday": "Day of the week",
+		"weekdayClosed": "{{day}} (weekly closure)",
+		"closedWarning": "The library is closed on this day every week: the visit does not take place while the day stays closed.",
+		"startsAt": "Start time",
+		"endsAt": "End time",
+		"endsAtHint": "Optional.",
+		"everyWeeks": "Frequency",
+		"weekly": "Every week",
+		"everyN": "Every {{count}} weeks",
+		"startsOn": "First week",
+		"startsOnWeekly": "Optional: a day of the week from which the visit begins.",
+		"startsOnEvery": "Required: a day of the week of the first visit; from then on the class comes every {{count}} weeks.",
+		"save": "Save",
+		"delete": "Delete",
+		"deleteConfirm": "Delete the visit of {{name}} on {{day}} at {{time}}?",
+		"deleteDescription": "Its cancelled or moved visits are removed with it.",
+		"done": {
+			"added": "Visit added",
+			"saved": "Visit saved",
+			"deleted": "Visit deleted"
+		}
+	},
+	"exception": {
+		"title": "Cancel or move a visit",
+		"class": "Class",
+		"classChoose": "Choose the class",
+		"day": "Day of the visit",
+		"dayChoose": "Choose the day",
+		"dayClosed": "closed",
+		"dayException": "already cancelled or moved",
+		"noDays": "No visits to come for this class.",
+		"overwrite": "This visit is already cancelled or moved: saving replaces the previous choice.",
+		"what": "What to do",
+		"cancel": "Cancel the visit",
+		"move": "Move it to another day",
+		"movedTo": "New day",
+		"movedStartsAt": "New time",
+		"movedStartsAtHint": "Optional: left empty, the visit keeps its usual time.",
+		"reason": "Reason",
+		"reasonHint": "Optional, at most {{max}} characters.",
+		"privacy": "Cancelled and moved visits are visible to every account: do not enter pupils' personal data.",
+		"save": "Save",
+		"done": {
+			"cancelled": "Visit cancelled",
+			"moved": "Visit moved"
+		}
+	},
+	"exceptions": {
+		"restoreConfirm": "Put the visit of {{name}} on {{day}} back on its day?",
+		"restore": "Put back",
+		"restored": "Visit back on its day"
+	},
+	"align": {
+		"title": "Align due dates",
+		"explain": "Every loan of the class that is not late yet moves to the class's visit nearest to its due date, never before today.",
+		"class": "Class",
+		"classChoose": "Choose the class",
+		"count": "{{count}} {{count:plural; one:loan changes its; other:loans change their;}} due date.",
+		"none": "No due dates to change for this class.",
+		"confirm": "Align",
+		"done": "{{count}} {{count:plural; one:due date changed; other:due dates changed;}}"
+	},
+	"register": {
+		"title": "Visit register",
+		"empty": "No visits in the register",
+		"emptyHint": "A visit enters the register when it is opened at the loan desk.",
+		"columns": {
+			"day": "Day",
+			"class": "Class",
+			"openedAt": "Opened at",
+			"closedAt": "Closed at",
+			"loans": "Loans",
+			"returns": "Returns"
+		}
+	},
+	"errors": {
+		"classUnknown": "The class no longer exists or has been archived.",
+		"endBeforeStart": "The end time must come after the start time.",
+		"firstWeekRequired": "A visit every 2, 3 or 4 weeks needs its first week.",
+		"slotTaken": "The class already has a visit on this day at this time.",
+		"noVisit": "The class has no visit on this day.",
+		"sameDay": "The new day must differ from the day of the visit.",
+		"closedDay": "The library is closed on this day.",
+		"alreadyVisit": "The class already has a visit on this day.",
+		"reasonTooLong": "The reason can have at most {{max}} characters.",
+		"notByVisit": "The due dates cannot be aligned: loans are not due at the visits, or the class has no visits on the timetable."
+	}
+}

@@ -2,7 +2,7 @@
 import { isHttpError } from "@sveltejs/kit";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { getConfig } from "#lib/server/config/index.js";
-import { featureOn, requireFeature } from "./features.js";
+import { featureOn, requireClassVisits, requireFeature } from "./features.js";
 
 afterEach(() => {
 	vi.restoreAllMocks();
@@ -34,5 +34,27 @@ describe("photos and covers switched off (9.38)", () => {
 		} catch (e) {
 			expect(isHttpError(e, 404)).toBe(true);
 		}
+	});
+});
+
+describe("the visits of the classes switched off (9.70)", () => {
+	it("answers 404 until the switch is on", () => {
+		const config = getConfig();
+		expect(config.circulation.classVisits.enabled).toBe(false);
+		try {
+			requireClassVisits(config);
+			expect.unreachable();
+		} catch (e) {
+			expect(isHttpError(e, 404)).toBe(true);
+		}
+		expect(() => {
+			requireClassVisits({
+				...config,
+				circulation: {
+					...config.circulation,
+					classVisits: { ...config.circulation.classVisits, enabled: true },
+				},
+			});
+		}).not.toThrow();
 	});
 });

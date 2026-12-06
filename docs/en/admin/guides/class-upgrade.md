@@ -22,7 +22,9 @@ What the upgrade does, in short:
 - classes left without students are archived;
 - the teachers and their groups do not change;
 - loans already made keep the class of the day of the loan, so the statistics of past years stay correct;
-- the class pictures uploaded for the photo census are deleted.
+- the class pictures uploaded for the photo census are deleted;
+- when the visits of the classes are switched on, the timetable of the visits is emptied, because it holds for one
+  school year only; the register of the visits made stays.
 
 ## Procedure
 
@@ -69,7 +71,8 @@ What the upgrade does, in short:
 ### The Confirm step
 
 1. Read the summary: how many students move up a year, how many repeat, how many change class, how many classes close,
-   how many leave the school and are erased.
+   how many leave the school and are erased and, with the visits of the classes switched on and a timetable written,
+   how many weekly visits of the timetable are removed.
 1. If the last upgrade was less than six months ago, tick the box "The last upgrade ran on …, less than six months ago.
    I confirm I want to run it again.".
 1. Press **Upgrade classes**.
@@ -77,7 +80,8 @@ What the upgrade does, in short:
 ### The Completed step
 
 1. Read the numbers: the students promoted and those who repeat, the classes moved up and archived, the students
-   removed.
+   removed and, with the visits of the classes switched on and a timetable written, the weekly visits removed from the
+   timetable.
 
 ### After the upgrade
 
@@ -88,6 +92,8 @@ What the upgrade does, in short:
    students choose **Synchronise students**; with a file of only the new students choose **Add and update**.
 1. Print the cards of the new students with **Print the cards of the new patrons** and take the photos with **Photo
    census**.
+1. If the visits of the classes are switched on, write the timetable of the visits again for the new year: see
+   [Organise the visits of the classes](class-visits.md).
 
 ## Result
 
@@ -123,6 +129,7 @@ Restore the backup made at the first step from **Administration**, **Backups**: 
 ## Related pages
 
 - [Set up the classes](set-up-classes.md)
+- [Organise the visits of the classes](class-visits.md)
 - [Import the students](import-students.md)
 - [Make and download a backup](make-a-backup.md)
 - [Print the cards of a class](../../manual/guides/print-class-cards.md)

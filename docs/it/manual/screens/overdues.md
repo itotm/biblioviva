@@ -23,6 +23,11 @@ In alto, nel riquadro delle impostazioni:
 - **Una pagina per ogni classe**: ogni classe sul suo foglio, da consegnare all'insegnante. Il valore iniziale è
   quello impostato dall'amministratore (**Una pagina per classe**).
 
+Quando le visite delle classi sono accese, per gli alunni di una classe che ha l'orario delle visite i **Giorni minimi di
+ritardo** non valgono: il prestito in ritardo compare nei solleciti dalla prima visita della classe dopo la scadenza,
+cioè quando la classe ha saltato una visita. I docenti e le classi senza orario seguono i giorni minimi. Con 0 compaiono
+subito tutti i prestiti in ritardo. L'orario è nella pagina [Visite](visits.md).
+
 ## Riepilogo
 
 Sotto le impostazioni il riepilogo dice quanto c'è da sollecitare: «`<n>` prestiti in ritardo in `<m>` gruppi». Se
@@ -64,3 +69,4 @@ pulsante è spento se nessun gruppo è scelto.
 - [Stampare i solleciti](../guides/overdue-reminders.md)
 - [Libri in prestito](loans.md)
 - [Restituzioni](checkin.md)
+- [Visite](visits.md)

@@ -1072,3 +1072,44 @@ the help icons and of the installation check, the address of a pictogram apart f
 
 **Consequences.** `tests/e2e/perf-budget.spec.ts` checks 275 KB; `docs/performance.md` lists the measured weights;
 the catalogue and the patrons are at about 254 KB, so new features have room before the next review of the number.
+
+## ADR-062 — The visits of the classes: a weekly timetable of its own, off by default (2026-12-06, owner, Q170–Q176)
+
+**Context.** In some primary schools the pupils never go to the library by themselves: each class comes with its
+teacher on a fixed day of the week. The owner asked how BiblioViva could know that timetable, thinking of
+recurring dates of the calendar linked to a class, and asked that everything keep working as it does for the
+libraries that have no such visits.
+
+**Decision.** The visits are a feature of their own behind `circulation.classVisits.enabled`, off by default.
+- The timetable is **data, not configuration and not notable dates**: it names classes, which are rows of the
+  database, and a rule ("3 A on Tuesday at nine, every week") is not a list of dates. `calendar_event` stays free
+  text without classes or types (Q125): a recurring date would have needed both, and would still not say when a
+  loan is due. Three tables: `class_visit_slot` (the weekly visit), `class_visit_skip` (one visit cancelled or
+  moved), `class_visit` (the register of the visits made). The closed days of the calendar need no row: a visit
+  on a closed day is simply not there.
+- The timetable belongs to one school year: the class upgrade empties it and says so before running (Q172). Only
+  the administrator writes it (Q171).
+- The due date is the loan rule unless the library asks otherwise (`dueAt: "visit"`, Q173): then a loan of a pupil
+  whose class has a timetable is due at the class's next visit. Teachers, classes without a timetable and the
+  import of loans keep the rule. Open loans keep their dates when the timetable changes; "Allinea le scadenze"
+  moves them on request, one class at a time (Q175).
+- A late loan of a class with a timetable enters the overdue notices from the class's first visit after the due
+  date (Q174), read literally from the owner's answer "una visita saltata" and confirmed by the owner: the pupil
+  had one visit to bring the book back and did not. `overdueNotice.minDays = 0` still lists every late loan.
+- The desk is not a new page: the checkout desk gains the class beside it (`?visit=<class>`), and a click on a
+  pupil does what reading the card does. Opening the desk on a class writes the register (Q176).
+- The dashboard shows "Visite di oggi" on the days a class comes, to the accounts with `loans`, without a switch
+  of its own among the sections of `ui.dashboard`: the feature's switch is enough.
+- The texts of the page of the visits are a dictionary of their own (`visits`) loaded only on that page, so the
+  libraries that never switch the visits on do not carry them.
+
+**Consequences.** With the switch off no page, due date or notice changes, and the pages and remote functions of
+the visits answer 404. The seed writes a weekly visit for every class of the first stage, so the demo shows the
+feature as soon as it is switched on. The language packs carry an empty `visits.json` (a pack without one of the
+files is refused) and fall back on English for the new texts until the release translates them; a pack installed
+before the change is installed again.
+
+**Confirmed by the owner with the finished feature.** The public demo keeps the switch off; the print of the desk
+is "Stampa per l'insegnante" (not "per la maestra"); the home page does not mention the visits; the dictionary of
+its own stays; "Visite di oggi" has no switch among the sections of the dashboard; the import of loans keeps the
+loan rule for a missing due date; a pupil at the loan limit chosen by a click gets the usual dialog of the limit.

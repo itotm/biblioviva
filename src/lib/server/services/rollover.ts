@@ -9,7 +9,8 @@
 // the school — anonymized at once (2.9) — unless unticked; a leaver who still has books blocks the
 // run. A repeating pupil stays at the level and joins the class that will host it (by default the
 // one with the same name). An empty class stays at its level (a new first class waits for its
-// pupils). Classes left empty by the upgrade are archived. One transaction, an
+// pupils). Classes left empty by the upgrade are archived, and the timetable of the visits of the
+// classes (9.70) is emptied. One transaction, an
 // audit row with counts only, a fresh backup required first, an extra confirmation when the last
 // upgrade ran less than 180 days ago. Teachers and their groups are never touched. Where the path
 // splits (9.41: a level whose next is a list of choices) every pupil is asked which: the class
@@ -17,11 +18,17 @@
 // without one by the promotion rules), and the choice "leaves" makes a leaver.
 import { openLoansOfPatronSql } from "#lib/server/db/conditions.js";
 import { ServiceError } from "#lib/server/errors.js";
-import { and, desc, eq, inArray } from "drizzle-orm";
+import { and, desc, eq, inArray, sql } from "drizzle-orm";
 import type { AppConfig } from "#lib/server/config/schema.js";
 import type { ServerContext } from "#lib/server/context.js";
 import type { DbOrTx } from "#lib/server/db/client.js";
-import { auditLog, classGroup, classGroupLevel, patron } from "#lib/server/db/schema.js";
+import {
+	auditLog,
+	classGroup,
+	classGroupLevel,
+	classVisitSlot,
+	patron,
+} from "#lib/server/db/schema.js";
 import { schoolOf } from "#lib/server/school/structure.js";
 import {
 	classLabel,
@@ -38,6 +45,7 @@ import { deleteAllSheets } from "./class-sheet-erasure.js";
 import { audit, type AuditActor } from "./audit.js";
 import { listBackups } from "./backup.js";
 import { groupsById } from "./class-groups.js";
+import { clearVisitTimetable } from "./class-visits.js";
 
 export const RECENT_DAYS = 180;
 /** The backup taken in step 1 must be this recent when the upgrade is applied. */
@@ -111,6 +119,8 @@ export interface RolloverPreview {
 	recentRun: boolean;
 	/** The years of the school by code, for the choices of a path that splits. */
 	levels: { code: string; name: string }[];
+	/** Weekly visits of the classes the upgrade will remove with the timetable (step 9.70). */
+	visitSlots: number;
 }
 
 /**
@@ -306,6 +316,11 @@ export function rolloverPreview(db: DbOrTx, config: AppConfig, now = new Date())
 		leavers,
 		targets,
 		levels: school.levels.map((l) => ({ code: l.code, name: l.name })),
+		visitSlots:
+			db
+				.select({ n: sql<number>`count(*)` })
+				.from(classVisitSlot)
+				.get()?.n ?? 0,
 		lastRunAt: last ?? null,
 		recentRun:
 			last !== undefined &&
@@ -406,6 +421,8 @@ export interface RolloverResult {
 	archived: number;
 	/** Class pictures of the census deleted with the year (Phase 13, Q106). */
 	classSheets: number;
+	/** Weekly visits of the classes removed with the year's timetable (step 9.70, Q172). */
+	visitSlots: number;
 	backup: string;
 }
 
@@ -504,8 +521,11 @@ export function applyRollover(
 		}
 		// the class pictures of the year go (Phase 13, Q106)
 		const classSheets = deleteAllSheets(tx, dataDir);
+		// the timetable of the visits is the year's: the new one is written again (9.70, Q172)
+		const visitSlots = clearVisitTimetable(tx);
 		const result = {
 			classSheets,
+			visitSlots,
 			promoted: plan.promote.length,
 			repeated: plan.repeat.length,
 			removed: plan.remove.length,

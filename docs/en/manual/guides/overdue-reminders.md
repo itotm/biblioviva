@@ -42,6 +42,14 @@ column of **Books on loan**. In this way, at the next printing, it is visible wh
 The page says there is nothing to remind. If, on the other hand, there are known to be overdue books, the value of
 **Minimum days late** is too high: lower it, even to 0.
 
+### The late loan of a class does not appear
+
+When the visits of the classes are switched on, the late loan of a pupil whose class has a visit timetable appears in the
+notices from the first visit of the class after the due date, that is when the class has skipped a visit, and not after
+the **Minimum days late**. Before that visit the loan is not to be reminded: the class still has its turn to bring the
+book back. With 0 in **Minimum days late** all the late loans appear at once. The visit timetable is on the
+[Visits](../screens/visits.md) page.
+
 ### All the classes are printed on a single sheet
 
 Tick **One page per class** and press **Print notices** again.
@@ -65,3 +73,4 @@ The browser may block new tabs: allow them for the BiblioViva address and press 
 - [Check the books on loan](open-loans.md)
 - [Return a book](return-a-book.md)
 - [Overdue notices](../screens/overdues.md)
+- [Visits](../screens/visits.md)

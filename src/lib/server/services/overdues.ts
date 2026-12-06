@@ -96,6 +96,10 @@ function compareRows(a: OverdueRow, b: OverdueRow, locale?: string): number {
 /**
  * Groups the loans overdue on `today` by at least `minDays` calendar days (`0` = every overdue
  * loan). A patron with two overdue books has two rows. `keys` keeps only the given groups.
+ * `noticeFrom` (the visits of the classes, step 9.70, Q174) gives, for a loan of a class with a
+ * timetable, the day it enters the notices — the class's first visit after the due date — in place
+ * of `minDays`; a `minDays` of 0 still means every overdue loan. `dueToday` also takes the loans
+ * due today (the list handed to the teacher at the end of a visit).
  */
 export function groupOverdues(
 	loans: readonly OverdueSource[],
@@ -106,13 +110,19 @@ export function groupOverdues(
 		keys?: readonly string[];
 		/** `ui.locale`: the order of the names (Italian when left out). */
 		locale?: string;
+		noticeFrom?: (groupId: number | null, dueDate: string) => string | null;
+		dueToday?: boolean;
 	},
 ): OverdueGroup[] {
-	const threshold = Math.max(1, options.minDays);
+	const threshold = options.dueToday ? 0 : Math.max(1, options.minDays);
 	const groups = new Map<string, OverdueGroup>();
 	for (const loan of loans) {
 		const daysOverdue = daysBetween(loan.dueDate, options.today);
-		if (daysOverdue < threshold) {
+		const from =
+			options.minDays > 0 && !options.dueToday && daysOverdue >= 1
+				? (options.noticeFrom?.(loan.groupId, loan.dueDate) ?? null)
+				: null;
+		if (from === null ? daysOverdue < threshold : options.today < from) {
 			continue;
 		}
 		const g = groupOf(loan, options.labels);

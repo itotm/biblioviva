@@ -31,7 +31,9 @@ computer, tablet or phone on the school's network.
   ready to fold), CSV import from the school register with a start-of-year synchronisation, one-click class upgrade,
   immediate anonymisation of students who leave.
 - **Circulation desk**: scan the card (or search by surname), scan the books, done. Renewals, configurable loan
-  periods, weekends and holidays, overdue lists per class and printed reminders.
+  periods, weekends and holidays, overdue lists per class and printed reminders. For the schools where each class
+  comes to the library with its teacher: a weekly timetable of the visits, the desk class by class and, on request,
+  loans due at the next visit (off by default).
 - **Print lists**: build lists of patrons or books from anywhere in the UI (search, class, selection, scanning) and
   print cards or labels from them.
 - **Stocktaking**: scan the books on the shelf and BiblioViva tells you which are missing.

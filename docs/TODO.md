@@ -61,6 +61,10 @@ list is cleared at a release, and a new one takes the next.
 - [ ] **21. The five timed tasks** (9.3): checkout, check-in, a book added by its ISBN, a student enrolled with the
   photo, a class's cards printed, each done by two members of the staff and timed; the times and what got in the way
   sent to the agent for the fixes.
+- [ ] **22. The visits of the classes** (9.70): switch them on (Amministrazione → Configurazione → Prestiti), write a
+  timetable, cancel and move a visit, follow a visit at the desk with the scanner (returns that choose the pupil,
+  loans, "Stampa per l'insegnante", "Chiudi visita"), try the due date at the visit and "Allinea le scadenze"; judge
+  the words and the look, on the phone too.
 
 ## Steps left for 0.9.0, in the order of the plan
 
@@ -141,6 +145,8 @@ list is cleared at a release, and a new one takes the next.
   catalogue's index, the author's letters by Unicode letters (Q169).
 - [x] 9.68 A warning before an early renewal: **Rinnova comunque** or **Annulla** when less than half of the loan's
   period has passed (Q159).
+- [x] 9.70 Visits of the classes: the weekly timetable, the desk class by class, loans due at the visit on
+  request, the register; off by default (Q170–Q176, ADR-062).
 - [ ] 9.6 Release 0.9.0, the first tagged release of the public beta (ADR-048).
 
 ## After 0.9.0

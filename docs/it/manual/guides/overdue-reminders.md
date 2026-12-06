@@ -42,6 +42,14 @@ accanto a ogni prestito, compare «ultimo sollecito» con la data di oggi; la st
 La pagina dice che non c'è nulla da sollecitare. Se invece si sa che ci sono libri in ritardo, il valore di
 **Giorni minimi di ritardo** è troppo alto: abbassarlo, anche a 0.
 
+### Il prestito di una classe in ritardo non compare
+
+Quando le visite delle classi sono accese, il prestito in ritardo di un alunno la cui classe ha l'orario delle visite
+compare nei solleciti dalla prima visita della classe dopo la scadenza, cioè quando la classe ha saltato una visita, e
+non dopo i **Giorni minimi di ritardo**. Prima di quella visita il prestito non è da sollecitare: la classe ha ancora il
+suo turno per riportare il libro. Con 0 in **Giorni minimi di ritardo** compaiono subito tutti i prestiti in ritardo.
+L'orario delle visite è nella pagina [Visite](../screens/visits.md).
+
 ### Le classi vengono stampate tutte su un foglio solo
 
 Mettere il segno su **Una pagina per ogni classe** e premere di nuovo **Stampa solleciti**.
@@ -66,3 +74,4 @@ Il browser può bloccare le nuove schede: consentirle per l'indirizzo di BiblioV
 - [Controllare i libri in prestito](open-loans.md)
 - [Restituire un libro](return-a-book.md)
 - [Solleciti](../screens/overdues.md)
+- [Visite](../screens/visits.md)

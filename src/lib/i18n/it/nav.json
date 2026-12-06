@@ -21,7 +21,8 @@
 			"loans": "Libri in prestito",
 			"overdues": "Solleciti",
 			"wishlist": "Lista desideri",
-			"calendar": "Calendario"
+			"calendar": "Calendario",
+			"visits": "Visite"
 		},
 		"catalog": {
 			"label": "Pagine del catalogo",

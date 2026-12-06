@@ -33,7 +33,9 @@ qualunque computer, tablet o telefono della rete della scuola.
   e retro affiancati, da piegare), import dal registro elettronico in CSV con sincronizzazione di inizio anno,
   passaggio di classe con un clic, anonimizzazione immediata degli studenti che escono.
 - **Banco prestiti**: si passa la tessera (o si cerca per cognome), si passano i libri, fatto. Rinnovi, durate
-  configurabili, weekend e festività, elenchi dei ritardi per classe e solleciti da stampare.
+  configurabili, weekend e festività, elenchi dei ritardi per classe e solleciti da stampare. Per le scuole in cui
+  ogni classe viene in biblioteca con l'insegnante: l'orario settimanale delle visite, il banco classe per classe
+  e, se si vuole, i prestiti che scadono alla visita successiva (funzione spenta finché non la si accende).
 - **Liste di stampa**: si compongono liste di utenti o di libri da qualunque punto dell'interfaccia (ricerca, classe,
   selezione, lettura dei codici) e da lì si stampano tessere o etichette.
 - **Inventario**: si passano i libri sullo scaffale e BiblioViva indica quelli mancanti.

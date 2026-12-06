@@ -120,6 +120,56 @@ CREATE TABLE `class_photo_sheet` (
 	CONSTRAINT "class_photo_sheet_kind_check" CHECK(kind IN ('photo', 'scan'))
 );
 --> statement-breakpoint
+CREATE TABLE `class_visit` (
+	`id` integer PRIMARY KEY AUTOINCREMENT,
+	`class_group_id` integer NOT NULL,
+	`visited_on` text NOT NULL,
+	`class_label` text NOT NULL,
+	`school_year` text NOT NULL,
+	`opened_at` text DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) NOT NULL,
+	`opened_by` integer,
+	`closed_at` text,
+	`loans` integer DEFAULT 0 NOT NULL,
+	`returns` integer DEFAULT 0 NOT NULL,
+	`created_at` text DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) NOT NULL,
+	`updated_at` text DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) NOT NULL,
+	CONSTRAINT `fk_class_visit_class_group_id_class_group_id_fk` FOREIGN KEY (`class_group_id`) REFERENCES `class_group`(`id`),
+	CONSTRAINT `fk_class_visit_opened_by_staff_user_id_fk` FOREIGN KEY (`opened_by`) REFERENCES `staff_user`(`id`)
+);
+--> statement-breakpoint
+CREATE TABLE `class_visit_skip` (
+	`id` integer PRIMARY KEY AUTOINCREMENT,
+	`class_group_id` integer NOT NULL,
+	`skipped_on` text NOT NULL,
+	`moved_to` text,
+	`moved_starts_at` text,
+	`reason` text,
+	`created_by` integer,
+	`created_at` text DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) NOT NULL,
+	`updated_at` text DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) NOT NULL,
+	CONSTRAINT `fk_class_visit_skip_class_group_id_class_group_id_fk` FOREIGN KEY (`class_group_id`) REFERENCES `class_group`(`id`) ON DELETE CASCADE,
+	CONSTRAINT `fk_class_visit_skip_created_by_staff_user_id_fk` FOREIGN KEY (`created_by`) REFERENCES `staff_user`(`id`),
+	CONSTRAINT "class_visit_skip_moved_check" CHECK("moved_to" IS NULL OR "moved_to" <> "skipped_on"),
+	CONSTRAINT "class_visit_skip_time_check" CHECK("moved_starts_at" IS NULL OR "moved_to" IS NOT NULL)
+);
+--> statement-breakpoint
+CREATE TABLE `class_visit_slot` (
+	`id` integer PRIMARY KEY AUTOINCREMENT,
+	`class_group_id` integer NOT NULL,
+	`weekday` integer NOT NULL,
+	`starts_at` text NOT NULL,
+	`ends_at` text,
+	`every_weeks` integer DEFAULT 1 NOT NULL,
+	`starts_on` text,
+	`created_at` text DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) NOT NULL,
+	`updated_at` text DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) NOT NULL,
+	CONSTRAINT `fk_class_visit_slot_class_group_id_class_group_id_fk` FOREIGN KEY (`class_group_id`) REFERENCES `class_group`(`id`) ON DELETE CASCADE,
+	CONSTRAINT "class_visit_slot_weekday_check" CHECK("weekday" BETWEEN 0 AND 6),
+	CONSTRAINT "class_visit_slot_weeks_check" CHECK("every_weeks" BETWEEN 1 AND 4),
+	CONSTRAINT "class_visit_slot_first_check" CHECK("every_weeks" = 1 OR "starts_on" IS NOT NULL),
+	CONSTRAINT "class_visit_slot_end_check" CHECK("ends_at" IS NULL OR "ends_at" > "starts_at")
+);
+--> statement-breakpoint
 CREATE TABLE `import_batch` (
 	`id` integer PRIMARY KEY AUTOINCREMENT,
 	`kind` text NOT NULL,
@@ -225,7 +275,7 @@ CREATE TABLE `loan_event` (
 	`details` text,
 	CONSTRAINT `fk_loan_event_loan_id_loan_id_fk` FOREIGN KEY (`loan_id`) REFERENCES `loan`(`id`) ON DELETE CASCADE,
 	CONSTRAINT `fk_loan_event_by_user_id_staff_user_id_fk` FOREIGN KEY (`by_user_id`) REFERENCES `staff_user`(`id`),
-	CONSTRAINT "loan_event_type_check" CHECK(type IN ('issue', 'renew', 'return', 'lost', 'found', 'override', 'notice_printed'))
+	CONSTRAINT "loan_event_type_check" CHECK(type IN ('issue', 'renew', 'return', 'lost', 'found', 'override', 'notice_printed', 'due_change'))
 );
 --> statement-breakpoint
 CREATE TABLE `metadata_cache` (
@@ -383,6 +433,10 @@ CREATE INDEX `class_photo_frame_sheet` ON `class_photo_frame` (`sheet_id`,`posit
 CREATE INDEX `class_photo_frame_patron` ON `class_photo_frame` (`patron_id`);--> statement-breakpoint
 CREATE INDEX `class_photo_sheet_group` ON `class_photo_sheet` (`class_group_id`);--> statement-breakpoint
 CREATE INDEX `class_photo_sheet_list` ON `class_photo_sheet` (`print_list_id`);--> statement-breakpoint
+CREATE UNIQUE INDEX `class_visit_unique` ON `class_visit` (`class_group_id`,`visited_on`);--> statement-breakpoint
+CREATE INDEX `class_visit_day` ON `class_visit` (`visited_on`);--> statement-breakpoint
+CREATE UNIQUE INDEX `class_visit_skip_unique` ON `class_visit_skip` (`class_group_id`,`skipped_on`);--> statement-breakpoint
+CREATE UNIQUE INDEX `class_visit_slot_unique` ON `class_visit_slot` (`class_group_id`,`weekday`,`starts_at`);--> statement-breakpoint
 CREATE UNIQUE INDEX `inventory_scan_unique` ON `inventory_scan` (`inventory_id`,`item_id`);--> statement-breakpoint
 CREATE INDEX `inventory_scan_at` ON `inventory_scan` (`inventory_id`,`scanned_at`);--> statement-breakpoint
 CREATE UNIQUE INDEX `item_barcode` ON `item` (`barcode`);--> statement-breakpoint

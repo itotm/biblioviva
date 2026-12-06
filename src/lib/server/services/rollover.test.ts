@@ -18,6 +18,8 @@ import {
 	classGroup,
 	classGroupLevel,
 	classPhotoSheet,
+	classVisitSkip,
+	classVisitSlot,
 	loan,
 	patron,
 	patronClass,
@@ -295,6 +297,17 @@ describe("class upgrade", () => {
 			join(dataDir, "uploads", "class-sheets", String(sheet.id), "picture-1.jpg"),
 			"x",
 		);
+		// the timetable of the visits of the classes is the year's: it goes too (9.70, Q172)
+		db.insert(classVisitSlot)
+			.values([
+				{ classGroupId: g["2B"] ?? 0, weekday: 2, startsAt: "09:00" },
+				{ classGroupId: g["2B"] ?? 0, weekday: 4, startsAt: "09:00" },
+			])
+			.run();
+		db.insert(classVisitSkip)
+			.values({ classGroupId: g["2B"] ?? 0, skippedOn: "2026-10-06" })
+			.run();
+		expect(rolloverPreview(db, config).visitSlots).toBe(2);
 		const result = applyRollover(
 			{ db, config, dataDir },
 			{ decisions, backup, confirmRecent: false },
@@ -309,8 +322,12 @@ describe("class upgrade", () => {
 			advanced: 4,
 			archived: 2,
 			classSheets: 1,
+			visitSlots: 2,
 			backup,
 		});
+		expect(db.select().from(classVisitSlot).all()).toEqual([]);
+		expect(db.select().from(classVisitSkip).all()).toEqual([]);
+		expect(rolloverPreview(db, config).visitSlots).toBe(0);
 		expect(db.select().from(classPhotoSheet).all()).toEqual([]);
 		expect(existsSync(join(dataDir, "uploads", "class-sheets"))).toBe(false);
 		expect(labelOf(db, s.promote)).toBe("2 A");

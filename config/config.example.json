@@ -141,7 +141,13 @@
 		},
 		"blockIfOverdue": false,
 		"hardDueDate": null,
-		"receipts": false
+		"receipts": false,
+		"classVisits": {
+			"_comment": "9.70 (Q170-Q176): the visits of the classes to the library, off by default. On, the page Visite holds the weekly timetable (data of the database, written by the administrator), the desk works on the pupils of the class that is visiting and the visits made are recorded. dueAt: rule = the days of the loan rules, visit = the loan of a pupil whose class has a timetable is due at a visit of the class (visitsPerLoan: the first, the second... after the day of the loan; closed days and cancelled visits are skipped). A loan of such a class enters the overdue notices from the class's first visit after the due date instead of after overdueNotice.minDays.",
+			"enabled": false,
+			"dueAt": "rule",
+			"visitsPerLoan": 1
+		}
 	},
 	"calendar": {
 		"weeklyClosedDays": [0, 6],

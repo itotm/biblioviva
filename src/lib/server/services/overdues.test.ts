@@ -144,4 +144,36 @@ describe("overdue groups", () => {
 		expect(names("sv")).toEqual(["Berg", "Zetterberg", "Åberg"]);
 		expect(names()).toEqual(["Åberg", "Berg", "Zetterberg"]);
 	});
+
+	it("takes a loan of a class with visits from the class's first visit after the due date (9.70)", () => {
+		// 1 A (group 11) visits on Tuesdays: a loan due on the 6th enters on the 13th
+		const noticeFrom = (groupId: number | null, dueDate: string): string | null =>
+			groupId === 11 ? (dueDate < "2026-10-13" ? "2026-10-13" : "2026-10-20") : null;
+		const loans = [
+			loan("Visite", "2026-10-06", [1, "A"]),
+			loan("Regola", "2026-10-06", [1, "B"]),
+			loan("Docente", "2026-10-06", "teacher"),
+		];
+		const names = (today: string, minDays: number, dueToday = false): string[] =>
+			groupOverdues(loans, { today, minDays, labels, noticeFrom, dueToday })
+				.flatMap((g) => g.rows)
+				.map((r) => r.lastName)
+				.sort();
+		// the day before the visit: late by six days, yet not in the notices; the others by `minDays`
+		expect(names("2026-10-12", 5)).toEqual(["Docente", "Regola"]);
+		expect(names("2026-10-13", 5)).toEqual(["Docente", "Regola", "Visite"]);
+		// a long tolerance: the class with visits is in from its visit, the others wait
+		expect(names("2026-10-13", 30)).toEqual(["Visite"]);
+		// 0 means every late loan, the visits aside
+		expect(names("2026-10-07", 0)).toEqual(["Docente", "Regola", "Visite"]);
+		// the list for the teacher at the end of a visit: the loans due today too
+		expect(names("2026-10-06", 5)).toEqual([]);
+		expect(names("2026-10-06", 5, true)).toEqual(["Docente", "Regola", "Visite"]);
+		expect(
+			groupOverdues(loans, { today: "2026-10-06", minDays: 5, labels, dueToday: true })[0]
+				?.rows[0]?.daysOverdue,
+		).toBe(0);
+		// a loan not due yet is never listed
+		expect(names("2026-10-05", 5, true)).toEqual([]);
+	});
 });

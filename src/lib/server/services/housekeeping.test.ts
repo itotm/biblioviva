@@ -5,7 +5,8 @@ import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createTestDb } from "../../../../tests/helpers/db.js";
 import { exampleRaw, parseConfig } from "#lib/server/config/load.js";
-import { metadataCache, session, staffUser } from "#lib/server/db/schema.js";
+import { classVisit, metadataCache, session, staffUser } from "#lib/server/db/schema.js";
+import { classId } from "../../../../tests/helpers/school.js";
 import { installHousekeeping, purgeTmp, runHousekeeping } from "./housekeeping.js";
 
 const config = parseConfig(exampleRaw()).config;
@@ -78,7 +79,20 @@ describe("housekeeping", () => {
 			metadata: 2,
 			covers: 1,
 			tmp: 2,
+			visits: 0,
 		});
+		// a visit of a class left open the day before is closed (9.70)
+		db.insert(classVisit)
+			.values({
+				classGroupId: classId(db, "3", "A"),
+				visitedOn: "2026-09-25",
+				classLabel: "3 A",
+				schoolYear: "2026/2027",
+			})
+			.run();
+		expect(runHousekeeping(db, config, dataDir, NOW).visits).toBe(1);
+		expect(db.select().from(classVisit).get()?.closedAt).toBe(NOW.toISOString());
+		expect(runHousekeeping(db, config, dataDir, NOW).visits).toBe(0);
 		expect(db.select({ id: session.id }).from(session).all()).toEqual([{ id: "live" }]);
 		expect(
 			db

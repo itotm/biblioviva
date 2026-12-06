@@ -23,7 +23,9 @@ Che cosa fa l'avanzamento, in breve:
 - i docenti e i loro gruppi non cambiano;
 - i prestiti già fatti conservano la classe del giorno del prestito, quindi le statistiche degli anni passati restano
   giuste;
-- le immagini di classe caricate per il censimento delle foto vengono cancellate.
+- le immagini di classe caricate per il censimento delle foto vengono cancellate;
+- quando le visite delle classi sono accese, l'orario delle visite viene svuotato, perché vale per un solo anno
+  scolastico; il registro delle visite fatte resta.
 
 ## Procedura
 
@@ -71,7 +73,8 @@ Che cosa fa l'avanzamento, in breve:
 ### Il passo Conferma
 
 1. Leggere il riepilogo: quanti studenti passano all'anno successivo, quanti ripetono, quanti cambiano classe, quante
-   classi si chiudono, quanti lasciano la scuola e vengono cancellati.
+   classi si chiudono, quanti lasciano la scuola e vengono cancellati e, con le visite delle classi accese e un orario
+   scritto, quante visite settimanali dell'orario vengono tolte.
 1. Se l'ultimo avanzamento risale a meno di sei mesi fa, spuntare la casella «L'ultimo avanzamento è stato fatto il …,
    meno di sei mesi fa. Confermo di volerlo ripetere.».
 1. Premere **Avanza di classe**.
@@ -79,7 +82,7 @@ Che cosa fa l'avanzamento, in breve:
 ### Il passo Completato
 
 1. Leggere i numeri: gli studenti promossi e quelli che ripetono, le classi avanzate e archiviate, gli studenti
-   rimossi.
+   rimossi e, con le visite delle classi accese e un orario scritto, le visite settimanali tolte dall'orario.
 
 ### Dopo l'avanzamento
 
@@ -90,6 +93,8 @@ Che cosa fa l'avanzamento, in breve:
    che contiene tutti gli studenti della scuola scegliere **Sincronizza studenti**; con un file dei soli nuovi studenti
    scegliere **Aggiungi e aggiorna**.
 1. Stampare le tessere dei nuovi studenti con **Stampa le tessere dei nuovi** e fare le foto con **Censimento foto**.
+1. Se le visite delle classi sono accese, scrivere di nuovo l'orario delle visite per il nuovo anno: vedere
+   [Organizzare le visite delle classi](class-visits.md).
 
 ## Risultato
 
@@ -125,6 +130,7 @@ Ripristinare il backup fatto al primo passo da **Amministrazione**, **Backup**: 
 ## Pagine correlate
 
 - [Impostare le classi](set-up-classes.md)
+- [Organizzare le visite delle classi](class-visits.md)
 - [Importare gli alunni](import-students.md)
 - [Fare e scaricare una copia di sicurezza](make-a-backup.md)
 - [Stampare le tessere di una classe](../../manual/guides/print-class-cards.md)

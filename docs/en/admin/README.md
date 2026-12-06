@@ -17,6 +17,7 @@ settings; the guides explain one task at a time; the screen pages describe the p
 - [Change a password](guides/change-a-password.md)
 - [Set the loan rules](guides/set-loan-rules.md)
 - [Set the school calendar](guides/set-the-calendar.md)
+- [Organise the visits of the classes](guides/class-visits.md)
 - [Switch off photos or covers](guides/switch-off-photos-or-covers.md)
 - [Add a language](guides/add-a-language.md)
 - [Remove the sample data](guides/remove-demo-data.md)

@@ -191,7 +191,7 @@
 		},
 		"circulation": {
 			"title": "Prestiti",
-			"description": "Regole di prestito e rinnovo, scadenze, solleciti, ricevute."
+			"description": "Regole di prestito e rinnovo, scadenze, solleciti, ricevute, visite delle classi."
 		},
 		"calendar": {
 			"title": "Calendario",
@@ -411,7 +411,7 @@
 				},
 				"minDays": {
 					"label": "Giorni di ritardo prima del sollecito",
-					"hint": "Un prestito compare nei solleciti solo dopo questi giorni di ritardo (0 = subito)."
+					"hint": "Un prestito compare nei solleciti solo dopo questi giorni di ritardo (0 = subito). Con le visite delle classi attive, per una classe con un orario vale la sua prima visita dopo la scadenza."
 				}
 			},
 			"blockIfOverdue": {
@@ -425,6 +425,20 @@
 			"receipts": {
 				"label": "Ricevuta di prestito",
 				"hint": "Mostra alla postazione prestiti il pulsante per stampare la ricevuta."
+			},
+			"classVisits": {
+				"enabled": {
+					"label": "Visite delle classi",
+					"hint": "Per le scuole in cui le classi vengono in biblioteca con l'insegnante in giorni fissi: attiva la pagina Visite con l'orario settimanale, la visita della classe alla postazione prestiti e il registro delle visite."
+				},
+				"dueAt": {
+					"label": "Scadenza dei prestiti delle classi con visite",
+					"hint": "Per gli alunni di una classe che ha un orario di visite: la scadenza segue le regole di prestito oppure cade nel giorno di una visita della classe."
+				},
+				"visitsPerLoan": {
+					"label": "Visite di durata del prestito",
+					"hint": "Con la scadenza alla visita: 1 = il libro si riporta alla visita successiva, 2 = a quella dopo, e così via. I giorni di chiusura e le visite annullate non contano."
+				}
 			}
 		},
 		"calendar": {
@@ -827,6 +841,12 @@
 			"renewFrom": {
 				"today": "Il giorno del rinnovo",
 				"dueDate": "La scadenza attuale"
+			},
+			"classVisits": {
+				"dueAt": {
+					"rule": "Secondo le regole di prestito",
+					"visit": "Alla visita della classe"
+				}
 			}
 		},
 		"metadata": {
@@ -903,6 +923,9 @@
 			},
 			"overdueNotice": {
 				"title": "Solleciti"
+			},
+			"classVisits": {
+				"title": "Visite delle classi"
 			}
 		},
 		"cards": {

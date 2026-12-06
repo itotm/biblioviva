@@ -140,6 +140,11 @@ with overdue books**, **Latest due date**, **Loan receipt** and, under "Overdue 
 per class** and **Days late before a notice**. The "Rules per material" editor changes a rule for a material (for
 example DVDs for 5 days). Guide: [Set the loan rules](../guides/set-loan-rules.md).
 
+The "Class visits" group switches on the visits of the classes (**Class visits**, off by default) and says where their
+loans fall due (**Due date of the loans of classes with visits**: **By the loan rules** or **At the class's visit**) and
+how many visits a loan lasts (**Visits a loan lasts**, from 1 to 4). Guide:
+[Organise the visits of the classes](../guides/class-visits.md).
+
 ### Calendar
 
 The closed days: the **Italian national holidays** option and the "Library calendar" editor, with the weekly closing days,

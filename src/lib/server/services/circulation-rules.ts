@@ -11,6 +11,7 @@ import {
 	daysBetween,
 	type CalendarRules,
 } from "#lib/shared/calendar-core.js";
+import { nthVisitAfter, type ClassTimetable } from "#lib/shared/class-visits.js";
 
 export interface LoanRule {
 	loanDays: number;
@@ -77,6 +78,11 @@ export interface CheckoutInput {
 	/** The open loan of the copy, if any. */
 	itemLoan: { patronId: number; issuedAt: string } | null;
 	today: string;
+	/**
+	 * The timetable of the visits of the patron's class when loans are due at the visits
+	 * (`circulation.classVisits`, step 9.70); null or left out: the days of the loan rule.
+	 */
+	visits?: ClassTimetable | null;
 }
 
 export interface DueDate {
@@ -98,20 +104,31 @@ export type CheckoutDecision =
 			max?: number;
 	  };
 
-/** The due date of a loan or renewal starting on `from`, with the calendar and the hard due date. */
+/**
+ * The due date of a loan or renewal starting on `from`, with the calendar and the hard due date.
+ * With the timetable of the visits of the borrower's class (`visits`, given only when loans are
+ * due at the visits) it is the day of the class's visit number `classVisits.visitsPerLoan` after
+ * `from`; a class with no visit left within a year falls back on the days of the rule.
+ */
 export function dueDateFor(
 	config: AppConfig,
 	cal: CalendarRules,
 	from: string,
 	days: number,
+	visits: ClassTimetable | null = null,
 ): DueDate {
 	const mode = config.circulation.dueDateMode;
 	const hard = config.circulation.hardDueDate;
-	const uncapped = computeDueDate(from, days, mode, cal, null);
+	const atVisit =
+		visits === null
+			? null
+			: nthVisitAfter(visits, cal, from, config.circulation.classVisits.visitsPerLoan);
+	const uncapped = atVisit ?? computeDueDate(from, days, mode, cal, null);
 	const due = hard !== null && hard < uncapped ? hard : uncapped;
 	return {
 		due,
-		moved: mode === "datedue" && uncapped !== addDays(from, days),
+		// a visit is never on a closed day: nothing was moved
+		moved: atVisit === null && mode === "datedue" && uncapped !== addDays(from, days),
 		capped: due !== uncapped,
 	};
 }
@@ -178,7 +195,7 @@ export function canCheckout(
 	return {
 		ok: true,
 		rule,
-		dueDate: dueDateFor(config, cal, input.today, rule.loanDays),
+		dueDate: dueDateFor(config, cal, input.today, rule.loanDays, input.visits ?? null),
 		overdue,
 	};
 }
@@ -194,6 +211,8 @@ export interface RenewalInput {
 	dueDate: string;
 	renewals: number;
 	today: string;
+	/** As `CheckoutInput.visits`: the renewed loan is due at a visit of the class. */
+	visits?: ClassTimetable | null;
 }
 
 export type RenewalDecision =
@@ -265,7 +284,7 @@ export function canRenew(
 	}
 	const from =
 		config.circulation.renewFrom === "dueDate" && late <= 0 ? input.dueDate : input.today;
-	const dueDate = dueDateFor(config, cal, from, rule.renewalDays);
+	const dueDate = dueDateFor(config, cal, from, rule.renewalDays, input.visits ?? null);
 	// a renewal never shortens a loan: at the hard due date there is nothing to renew, and a
 	// renewal asked too early (the day of the loan) leaves the due date as it is
 	if (dueDate.due <= input.dueDate) {

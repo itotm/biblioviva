@@ -19,6 +19,8 @@
 		unless?: Permission;
 		/** Left out while patron photos are switched off (9.38). */
 		photos?: true;
+		/** Left out while the visits of the classes are switched off (9.70). */
+		classVisits?: true;
 	}
 
 	export const AREAS = {
@@ -27,6 +29,7 @@
 			{ key: "checkin", href: "/circulation/checkin", icon: "return" },
 			{ key: "loans", href: "/circulation/loans", icon: "lists" },
 			{ key: "overdues", href: "/circulation/overdues", icon: "overdue" },
+			{ key: "visits", href: "/circulation/visits", icon: "visits", classVisits: true },
 			{ key: "wishlist", href: "/wishlist", icon: "wishlist" },
 			{ key: "calendar", href: "/calendar", icon: "calendar" },
 		],
@@ -105,7 +108,7 @@
 	import { hasPermission } from "#lib/shared/permissions.js";
 	import { icons } from "#lib/ui/icons.js";
 	import ChoiceButtons from "#lib/ui/ChoiceButtons.svelte";
-	import { photosOn } from "#lib/ui/features.js";
+	import { classVisitsOn, photosOn } from "#lib/ui/features.js";
 
 	interface Props {
 		area: A;
@@ -123,7 +126,8 @@
 				(p) =>
 					(!p.permission || hasPermission(user, p.permission)) &&
 					!(p.unless && hasPermission(user, p.unless)) &&
-					!(p.photos && !photosOn()),
+					!(p.photos && !photosOn()) &&
+					!(p.classVisits && !classVisitsOn()),
 			)
 			.map((p) => ({
 				key: p.key as AreaKey<A>,

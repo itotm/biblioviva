@@ -61,7 +61,10 @@ The summary lists what will happen:
 - how many repeat the year;
 - how many change class;
 - how many classes close and are archived (only if there are any);
-- how many leave the school and have their data erased (in red).
+- how many leave the school and have their data erased (in red);
+- with the visits of the classes switched on and a timetable written, how many weekly visits are removed from the
+  timetable: “The timetable of the class visits is emptied (`<n>` weekly visits): it has to be written again for the new
+  year”.
 
 If the last upgrade was done less than six months earlier, the summary adds a box to tick to confirm the wish to run
 it again; without the tick the **Upgrade classes** button stays off. **Upgrade classes** runs the procedure. A red box
@@ -80,6 +83,9 @@ reports the error if the run does not succeed.
 ## Completed step
 
 At the end the page summarises how many students moved up, repeat or changed class, how many classes moved up and how many
-were archived, how many students left the school. The text recalls the next steps: create the new first-year
+were archived, how many students left the school and, with the visits of the classes switched on and a timetable
+written, how many weekly visits were removed from the timetable: “Visit timetable emptied (`<n>` weekly visits): write it
+again in Loans → Visits”. The text recalls the next steps: create the new first-year
 classes, if needed ([Classes](classes.md)), and import the new students with the **Import the new students** button, which
-opens the import of the students ([Imports](imports.md); guide [Import the students](../guides/import-students.md)).
+opens the import of the students ([Imports](imports.md); guide [Import the students](../guides/import-students.md)). The
+timetable of the visits is written again as in [Organise the visits of the classes](../guides/class-visits.md).

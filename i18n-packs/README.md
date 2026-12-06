@@ -82,3 +82,7 @@ Packs are brought in step **at the release**, not at every commit: the English m
 or changed since the last release are found (`git diff <tag> -- src/lib/i18n/en`), translated the same way (a chunk of
 the new messages), merged, and `i18n:status` must be green before the tag. A pack that lags behind is still valid: the
 missing messages show in English and the index says how much of the pack is translated.
+
+A **new dictionary file** (a namespace added to `src/lib/i18n/en/`) is the exception: a pack without one of the files is
+refused, so the change that adds the file adds an empty one (`{}`) to every pack; its messages show in English until
+the release translates them.

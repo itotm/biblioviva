@@ -20,6 +20,7 @@ import { setItemStatus } from "./catalog-items.js";
 import { insertLoan } from "./loan-insert.js";
 import { quickSearchPatrons, type QuickPatron } from "./patron-search.js";
 import { calendarRules, libraryToday } from "./calendar.js";
+import { dueTimetable } from "./class-visits.js";
 import {
 	canCheckout,
 	canRenew,
@@ -212,6 +213,8 @@ export function checkoutItem(
 				patronLoans: infos,
 				itemLoan: itemLoan ?? null,
 				today,
+				// a class with a timetable of visits, when loans are due at the visits (9.70)
+				visits: dueTimetable(tx, config, p.classGroupId),
 			},
 			{ override: input.override !== undefined },
 		);
@@ -516,6 +519,7 @@ function planRenewal(
 			barcode: item.barcode,
 			itemType: biblio.itemType,
 			patronType: patron.patronType,
+			classGroupId: patron.classGroupId,
 		})
 		.from(loan)
 		.innerJoin(item, eq(item.id, loan.itemId))
@@ -547,6 +551,7 @@ function planRenewal(
 			dueDate: row.l.dueDate,
 			renewals: row.l.renewals,
 			today,
+			visits: dueTimetable(tx, config, row.classGroupId),
 		},
 		{ override: options.override !== undefined, confirmEarly: options.confirmEarly },
 	);

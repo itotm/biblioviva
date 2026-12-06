@@ -509,14 +509,16 @@
 			"closing": "{{count}} {{count:plural; one:class closes and is; other:classes close and are;}} archived",
 			"remove": "{{count}} {{count:plural; one:leaves; other:leave;}} the school and their data is erased",
 			"recent": "The last upgrade ran on {{date}}, less than six months ago. I confirm I want to run it again.",
-			"run": "Upgrade classes"
+			"run": "Upgrade classes",
+			"visits": "The timetable of the class visits is emptied ({{count}} weekly {{count:plural; one:visit; other:visits;}}): it has to be written again for the new year"
 		},
 		"done": {
 			"title": "Upgrade completed",
 			"advanced": "{{count}} {{count:plural; one:class; other:classes;}} moved up one year",
 			"archived": "{{count}} {{count:plural; one:class; other:classes;}} archived",
 			"text": "Next steps: create the new first-year classes if needed, and import the new students with the synchronisation.",
-			"import": "Import the new students"
+			"import": "Import the new students",
+			"visits": "Visit timetable emptied ({{count}} weekly {{count:plural; one:visit; other:visits;}}): write it again in Loans → Visits"
 		},
 		"errors": {
 			"blocked": "Some leaving students still have books on loan.",

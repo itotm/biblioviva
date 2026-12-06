@@ -107,7 +107,8 @@
 		"summary": "{{rows}} overdue {{rows:plural; one:loan; other:loans;}} in {{groups}} {{groups:plural; one:group; other:groups;}}",
 		"selected": "Print this group",
 		"lastNotice": "last notice {{date}}",
-		"days": "{{days}} days"
+		"days": "{{days}} days",
+		"visitsHint": "The classes with a visit timetable are listed from their first visit after the due date, when the book has not come back."
 	},
 	"statuses": {
 		"available": "available",
@@ -320,6 +321,58 @@
 			"immaculate": "Immaculate Conception",
 			"christmas": "Christmas",
 			"stStephen": "St Stephen's Day"
+		},
+		"visitsHint": "The class visits follow the weekly timetable; under each month the cancelled and moved visits."
+	},
+	"visits": {
+		"today": {
+			"title": "Today's visits",
+			"none": "No class has a visit on the timetable today.",
+			"outside": "not on the timetable",
+			"moved": "moved",
+			"counts": "{{loans}} {{loans:plural; one:loan; other:loans;}} · {{returns}} {{returns:plural; one:return; other:returns;}}",
+			"open": "Open visit",
+			"resume": "Continue",
+			"reopen": "Reopen",
+			"other": "Another class",
+			"otherChoose": "Choose the class",
+			"timetable": "Visit timetable"
+		},
+		"timetable": {
+			"title": "Visit timetable",
+			"hint": "The classes come to the library on the days and at the times of the timetable; on a closed day the visit is skipped.",
+			"noVisits": "No visits.",
+			"closedDay": "Closed day: the visit does not take place.",
+			"every": "every {{count}} weeks",
+			"from": "from {{date}}",
+			"edit": "Edit the visit:"
+		},
+		"exceptions": {
+			"title": "Cancelled or moved visits",
+			"cancelled": "{{day}}: visit cancelled",
+			"moved": "{{day}}: visit moved to {{to}}",
+			"movedAt": "{{day}}: visit moved to {{to}}, at {{time}}",
+			"restore": "Put back the visit of {{name}} on {{day}}"
+		},
+		"desk": {
+			"title": "Visit of class {{label}}",
+			"pupils": "{{count}} {{count:plural; one:pupil; other:pupils;}}",
+			"toBring": "{{count}} {{count:plural; one:book; other:books;}} to bring back",
+			"late": "{{count}} late",
+			"print": "Print for the teacher",
+			"close": "Close visit",
+			"closed": "Visit of class {{label}} closed: {{loans}} {{loans:plural; one:loan; other:loans;}}, {{returns}} {{returns:plural; one:return; other:returns;}}.",
+			"roster": "Pupils of the class",
+			"rosterHint": "Choose the pupil, or scan their card or the book they bring back.",
+			"noPupils": "No pupils in this class.",
+			"pupilToBring": "{{count}} to bring back",
+			"nothingToBring": "nothing to bring back",
+			"returnedToday": "returned today",
+			"takenToday": "taken today",
+			"current": "at the desk",
+			"notFound": "The class of this visit does not exist or is archived.",
+			"failed": "The pupils of the class could not be read.",
+			"back": "Back to loans"
 		}
 	}
 }

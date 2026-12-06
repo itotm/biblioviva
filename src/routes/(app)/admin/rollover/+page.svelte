@@ -31,6 +31,7 @@
 	import Select from "#lib/ui/Select.svelte";
 	import Steps from "#lib/ui/Steps.svelte";
 	import QueryState from "#lib/ui/QueryState.svelte";
+	import { classVisitsOn } from "#lib/ui/features.js";
 
 	const i18n = useI18n();
 	const fmt = useFormat();
@@ -60,6 +61,7 @@
 		groupChanges: number;
 		advanced: number;
 		archived: number;
+		visitSlots: number;
 	} | null>(null);
 
 	const STEPS = ["backup", "classes", "leavers", "confirm", "done"] as const;
@@ -448,6 +450,12 @@
 								})}
 							</li>
 						{/if}
+						{#if classVisitsOn() && p.visitSlots > 0}
+							<!-- the timetable of the visits is of one school year (9.70, Q172) -->
+							<li data-testid="rollover-visits">
+								{i18n.t("admin.rollover.confirm.visits", { count: p.visitSlots })}
+							</li>
+						{/if}
 						<li class="font-semibold text-error-700">
 							{i18n.t("admin.rollover.confirm.remove", { count: summary.remove })}
 						</li>
@@ -501,6 +509,13 @@
 						<li>
 							{i18n.t("admin.rollover.confirm.remove", { count: outcome.removed })}
 						</li>
+						{#if classVisitsOn() && outcome.visitSlots > 0}
+							<li data-testid="rollover-visits-done">
+								{i18n.t("admin.rollover.done.visits", {
+									count: outcome.visitSlots,
+								})}
+							</li>
+						{/if}
 					</OrderedList>
 					<p>{i18n.t("admin.rollover.done.text")}</p>
 					<Row>

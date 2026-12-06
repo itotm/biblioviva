@@ -3,6 +3,7 @@
 // and once a day — expired sessions, metadata lookups older than `metadata.cacheDays` or written
 // by an older version of the cache, "no cover" answers past their week, and leftovers in
 // `DATA_DIR/tmp` (a snapshot, a yaz-client folder or a staged restore abandoned for two days).
+// The visits of the classes of the days gone that the desk left open are closed (9.70).
 import { readdirSync, rmSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { purgeExpiredSessions } from "#lib/server/auth/session.js";
@@ -11,6 +12,7 @@ import type { Db } from "#lib/server/db/client.js";
 import { purgeCoverNegatives } from "#lib/server/covers/index.js";
 import { debugLog } from "#lib/server/log/debug.js";
 import { purgeExpiredCache } from "#lib/server/metadata/cache.js";
+import { closePastVisits } from "./class-visits.js";
 
 const DAY_MS = 86_400_000;
 /** A temporary file or folder untouched for this long is abandoned. */
@@ -23,6 +25,8 @@ export interface HousekeepingResult {
 	metadata: number;
 	covers: number;
 	tmp: number;
+	/** Visits of the classes of the days gone, closed with their counts. */
+	visits: number;
 }
 
 /** Removes the abandoned entries of `DATA_DIR/tmp` (and of its staging folders). */
@@ -67,6 +71,7 @@ export function runHousekeeping(
 		metadata: purgeExpiredCache(db, config.metadata.cacheDays, now),
 		covers: purgeCoverNegatives(db, now),
 		tmp: purgeTmp(dataDir, now),
+		visits: closePastVisits(db, config, now),
 	};
 	debugLog("housekeeping", "done", { ...result });
 	return result;

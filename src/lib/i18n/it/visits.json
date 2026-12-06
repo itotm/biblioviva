@@ -1,0 +1,109 @@
+{
+	"page": {
+		"add": "Aggiungi visita",
+		"exception": "Annulla o sposta una visita",
+		"align": "Allinea le scadenze"
+	},
+	"timetable": {
+		"dueNext": "I prestiti degli alunni di queste classi scadono alla visita successiva della classe.",
+		"dueNth": "I prestiti degli alunni di queste classi scadono alla {{nth}} visita della classe dopo il prestito.",
+		"nth2": "seconda",
+		"nth3": "terza",
+		"nth4": "quarta",
+		"emptyTitle": "Nessuna visita in orario",
+		"emptyAdmin": "Aggiungere le visite delle classi con «Aggiungi visita».",
+		"emptyReader": "L'orario delle visite viene scritto dall'amministratore."
+	},
+	"slot": {
+		"newTitle": "Nuova visita settimanale",
+		"editTitle": "Modifica visita settimanale",
+		"class": "Classe",
+		"classChoose": "Scegliere la classe",
+		"weekday": "Giorno della settimana",
+		"weekdayClosed": "{{day}} (chiusura settimanale)",
+		"closedWarning": "In questo giorno la biblioteca è chiusa ogni settimana: la visita non si tiene finché il giorno resta di chiusura.",
+		"startsAt": "Ora di inizio",
+		"endsAt": "Ora di fine",
+		"endsAtHint": "Facoltativa.",
+		"everyWeeks": "Frequenza",
+		"weekly": "Ogni settimana",
+		"everyN": "Ogni {{count}} settimane",
+		"startsOn": "Prima settimana",
+		"startsOnWeekly": "Facoltativa: un giorno della settimana da cui la visita comincia.",
+		"startsOnEvery": "Obbligatoria: un giorno della settimana della prima visita; da lì la classe viene ogni {{count}} settimane.",
+		"save": "Salva",
+		"delete": "Elimina",
+		"deleteConfirm": "Eliminare la visita della {{name}} di {{day}} alle {{time}}?",
+		"deleteDescription": "Con la visita vengono tolte anche le sue visite annullate o spostate.",
+		"done": {
+			"added": "Visita aggiunta",
+			"saved": "Visita salvata",
+			"deleted": "Visita eliminata"
+		}
+	},
+	"exception": {
+		"title": "Annulla o sposta una visita",
+		"class": "Classe",
+		"classChoose": "Scegliere la classe",
+		"day": "Giorno della visita",
+		"dayChoose": "Scegliere il giorno",
+		"dayClosed": "chiusura",
+		"dayException": "già annullata o spostata",
+		"noDays": "Nessuna visita in arrivo per questa classe.",
+		"overwrite": "Questa visita è già annullata o spostata: salvando, la scelta precedente viene sostituita.",
+		"what": "Che cosa fare",
+		"cancel": "Annullare la visita",
+		"move": "Spostarla a un altro giorno",
+		"movedTo": "Nuovo giorno",
+		"movedStartsAt": "Nuova ora",
+		"movedStartsAtHint": "Facoltativa: vuota, la visita resta all'ora di sempre.",
+		"reason": "Motivo",
+		"reasonHint": "Facoltativo, al massimo {{max}} caratteri.",
+		"privacy": "Le visite annullate o spostate sono visibili a tutti gli account: non inserire dati personali degli alunni.",
+		"save": "Salva",
+		"done": {
+			"cancelled": "Visita annullata",
+			"moved": "Visita spostata"
+		}
+	},
+	"exceptions": {
+		"restoreConfirm": "Rimettere la visita della {{name}} di {{day}} nel suo giorno?",
+		"restore": "Rimetti",
+		"restored": "Visita rimessa nel suo giorno"
+	},
+	"align": {
+		"title": "Allinea le scadenze",
+		"explain": "Ogni prestito della classe non ancora in ritardo passa alla visita della classe più vicina alla sua scadenza, mai prima di oggi.",
+		"class": "Classe",
+		"classChoose": "Scegliere la classe",
+		"count": "{{count}} {{count:plural; one:prestito cambia; other:prestiti cambiano;}} scadenza.",
+		"none": "Nessuna scadenza da cambiare per questa classe.",
+		"confirm": "Allinea",
+		"done": "{{count}} {{count:plural; one:scadenza cambiata; other:scadenze cambiate;}}"
+	},
+	"register": {
+		"title": "Registro delle visite",
+		"empty": "Nessuna visita nel registro",
+		"emptyHint": "Una visita entra nel registro quando viene aperta al banco prestiti.",
+		"columns": {
+			"day": "Giorno",
+			"class": "Classe",
+			"openedAt": "Aperta alle",
+			"closedAt": "Chiusa alle",
+			"loans": "Prestiti",
+			"returns": "Restituzioni"
+		}
+	},
+	"errors": {
+		"classUnknown": "La classe non esiste più o è stata archiviata.",
+		"endBeforeStart": "L'ora di fine deve venire dopo l'ora di inizio.",
+		"firstWeekRequired": "Per una visita ogni 2, 3 o 4 settimane la prima settimana è obbligatoria.",
+		"slotTaken": "La classe ha già una visita in questo giorno a quest'ora.",
+		"noVisit": "In questo giorno la classe non ha la visita.",
+		"sameDay": "Il nuovo giorno deve essere diverso da quello della visita.",
+		"closedDay": "In questo giorno la biblioteca è chiusa.",
+		"alreadyVisit": "In questo giorno la classe ha già una visita.",
+		"reasonTooLong": "Il motivo può avere al massimo {{max}} caratteri.",
+		"notByVisit": "Le scadenze non si allineano: i prestiti non scadono alle visite, o la classe non ha visite in orario."
+	}
+}

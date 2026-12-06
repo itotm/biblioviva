@@ -43,7 +43,7 @@ Technical reference of the BiblioViva database, for developers and coding agents
   hand-written, idempotent FTS5 statements (§4), and turns `foreign_keys` back on. `bun run db:migrate` does the same
   from the command line.
 - **Single migration until 1.0** (ADR-011, Q82). `drizzle/` holds exactly one migration,
-  currently `drizzle/20261111000000_initial/` (`migration.sql` + `snapshot.json`). When `schema.ts` changes, delete
+  currently `drizzle/20261206000000_initial/` (`migration.sql` + `snapshot.json`). When `schema.ts` changes, delete
   the folder, run `bun run db:generate` and rename the new folder to `<YYYYMMDD>000000_initial` (the day and a zero time); never add an incremental
   migration. Development databases are reset with `bun run dev:reset --yes` and reseeded (`bun run db:seed`,
   synthetic and deterministic data: 5 000 copies). A database in use during the 0.9.x field tests crosses a schema
@@ -70,6 +70,9 @@ erDiagram
     class_group ||--o{ patron : "is the class of"
     class_group ||--o{ class_group_level : "hosts"
     class_group_level }o..|| school_level : "level_code"
+    class_group ||--o{ class_visit_slot : "visits weekly"
+    class_group ||--o{ class_visit_skip : "visit cancelled or moved"
+    class_group ||--o{ class_visit : "visited"
     loan ||--o{ loan_event : "history"
     print_list ||--o{ print_list_entry : "contains"
     class_group |o--o{ class_photo_sheet : "class pictures"
@@ -99,7 +102,7 @@ erDiagram
 ```
 
 Every `*_by`, `by_user_id` and `user_id` column except `session.user_id` is a nullable foreign key to `staff_user`
-(`created_by`, `updated_by`, `issued_by`, `returned_by`, `started_by`, `closed_by`, `scanned_by`, `wish.created_by`, `note.created_by`, `note.archived_by`, `calendar_event.created_by`, `calendar_event.updated_by`); they are left out of
+(`created_by`, `updated_by`, `issued_by`, `returned_by`, `started_by`, `closed_by`, `scanned_by`, `wish.created_by`, `note.created_by`, `note.archived_by`, `calendar_event.created_by`, `calendar_event.updated_by`, `class_visit.opened_by`, `class_visit_skip.created_by`); they are left out of
 the area diagrams below for readability. `sequence`, `metadata_cache`, `reading_level` and `school_setting` stand
 alone (`biblio.reading_level` and `item.reading_level` hold codes of `reading_level` without a foreign key, as
 `patron.level_code` and `class_group_level.level_code` hold codes of `school_level`: those tables are mirrors of the
@@ -197,6 +200,45 @@ erDiagram
     class_group |o--o{ class_photo_sheet : "class_group_id"
     class_photo_sheet ||--o{ class_photo_frame : "sheet_id (CASCADE)"
     patron |o--o{ class_photo_frame : "patron_id"
+    class_group ||--o{ class_visit_slot : "class_group_id (CASCADE)"
+    class_group ||--o{ class_visit_skip : "class_group_id (CASCADE)"
+    class_group ||--o{ class_visit : "class_group_id"
+    class_visit_slot {
+        integer id PK
+        integer class_group_id FK
+        integer weekday "0 = Sunday … 6 = Saturday"
+        text starts_at "HH:MM"
+        text ends_at "HH:MM or NULL"
+        integer every_weeks "1 to 4"
+        text starts_on "first week, or NULL"
+        text created_at
+        text updated_at
+    }
+    class_visit_skip {
+        integer id PK
+        integer class_group_id FK
+        text skipped_on "YYYY-MM-DD"
+        text moved_to "NULL = cancelled"
+        text moved_starts_at "HH:MM or NULL"
+        text reason
+        integer created_by FK
+        text created_at
+        text updated_at
+    }
+    class_visit {
+        integer id PK
+        integer class_group_id FK
+        text visited_on "YYYY-MM-DD"
+        text class_label "the class that day"
+        text school_year
+        text opened_at
+        integer opened_by FK
+        text closed_at "NULL = going on"
+        integer loans
+        integer returns
+        text created_at
+        text updated_at
+    }
     class_photo_sheet {
         integer id PK
         integer class_group_id FK "or print_list_id"
@@ -598,7 +640,72 @@ primary key on both; index `class_group_level_level` (`level_code`).
 - **Indexes:** `class_group_kind` (`kind`, `archived_at`). **Checks:** `class_group_kind_check`.
 - **Rules (services, not constraints):** two active groups of a kind share a name only when they host different
   levels; a level its pupils still have cannot leave the group; only an empty group is archived; an archived group
-  keeps the anonymized patrons and the loan snapshots that point at it.
+  keeps the anonymized patrons and the loan snapshots that point at it, and loses the timetable of its visits (§3.3c).
+
+### 3.3c `class_visit_slot`, `class_visit_skip` and `class_visit` — the visits of the classes (step 9.70)
+
+For the schools where a class comes to the library with its teacher on fixed days (Q170–Q176), used only while
+`circulation.classVisits.enabled` is on. The **timetable** is data, not configuration, because it names the classes
+of the database: `class_visit_slot` holds the weekly visits, `class_visit_skip` the single visits that do not take
+place on their day; the closed days of the calendar (configuration) need no row. `class_visit` is the **register** of
+the visits the desk opened. The three tables travel with the patrons and the classes (the data part `patrons`).
+`#lib/shared/class-visits.ts` computes the days of the visits (pure), `services/class-visits.ts` reads and writes.
+
+`class_visit_slot` — a weekly visit of a students class:
+
+| Column | Type | Null | Default | Notes |
+|---|---|---|---|---|
+| `id` | integer | no | autoincrement | PK |
+| `class_group_id` | integer | no | | FK `class_group.id` ON DELETE CASCADE; a students group in use (service rule) |
+| `weekday` | integer | no | | 0 = Sunday … 6 = Saturday, as `calendar.weeklyClosedDays`; CHECK 0–6 |
+| `starts_at` | text | no | | `HH:MM` in the library's time zone |
+| `ends_at` | text | yes | | `HH:MM`; CHECK after `starts_at` |
+| `every_weeks` | integer | no | `1` | 1 = every week, 2 = every other week…; CHECK 1–4 |
+| `starts_on` | text | yes | | the first week of the visits (the first visit is the first day of `weekday` from this day on); NULL: every week with no beginning; CHECK not NULL when `every_weeks` > 1 |
+| `created_at`, `updated_at` | text | no | now | |
+
+- **Indexes:** `class_visit_slot_unique` (`class_group_id`, `weekday`, `starts_at`, unique).
+- **Checks:** `class_visit_slot_weekday_check`, `class_visit_slot_weeks_check`, `class_visit_slot_first_check`,
+  `class_visit_slot_end_check`.
+
+`class_visit_skip` — a visit cancelled or moved, one row per class and day:
+
+| Column | Type | Null | Default | Notes |
+|---|---|---|---|---|
+| `id` | integer | no | autoincrement | PK |
+| `class_group_id` | integer | no | | FK `class_group.id` ON DELETE CASCADE |
+| `skipped_on` | text | no | | a day one of the class's weekly visits falls on (a closed day too: a visit lost to a holiday can be made up for) |
+| `moved_to` | text | yes | | the new day (open, not already a visit of the class: service rules); NULL: cancelled; CHECK other than `skipped_on` |
+| `moved_starts_at` | text | yes | | `HH:MM` on the new day; NULL: the time of the weekly visit; CHECK only with `moved_to` |
+| `reason` | text | yes | | at most 120 characters; never written to the audit or the logs |
+| `created_by` | integer | yes | | FK `staff_user.id` |
+| `created_at`, `updated_at` | text | no | now | |
+
+- **Indexes:** `class_visit_skip_unique` (`class_group_id`, `skipped_on`, unique).
+- **Checks:** `class_visit_skip_moved_check`, `class_visit_skip_time_check`.
+
+`class_visit` — a visit made, one row per class and day:
+
+| Column | Type | Null | Default | Notes |
+|---|---|---|---|---|
+| `id` | integer | no | autoincrement | PK |
+| `class_group_id` | integer | no | | FK `class_group.id` (no action: a group is archived, never deleted) |
+| `visited_on` | text | no | | the library's day |
+| `class_label` | text | no | | the label of the class that day (`3 B`): a photo, as on a loan (the class moves up every year) |
+| `school_year` | text | no | | `2026/2027` |
+| `opened_at` | text | no | now | when the desk first opened the visit |
+| `opened_by` | integer | yes | | FK `staff_user.id` |
+| `closed_at` | text | yes | | NULL while the visit is going on; set by "Chiudi visita", or by the daily housekeeping for a visit of a day gone; opening the visit again the same day clears it |
+| `loans`, `returns` | integer | no | `0` | the loans made to the pupils of the class that day and the books they brought back, counted when the visit is closed |
+| `created_at`, `updated_at` | text | no | now | |
+
+- **Indexes:** `class_visit_unique` (`class_group_id`, `visited_on`, unique), `class_visit_day` (`visited_on`).
+- **Rules (services, not constraints):** only `admin` writes the timetable; a change or removal of a weekly visit
+  deletes the exceptions of the class that no weekly visit matches any more; the class upgrade and the archiving of a
+  class delete the timetable (slots and exceptions), never the register. Audit rows `visit_slot.create`,
+  `visit_slot.update`, `visit_slot.delete`, `visit_skip.save`, `visit_skip.delete` carry the id and the class;
+  `visits.recalc` (the due dates of a class brought into line with its visits) the class and how many loans moved. In
+  the public demo the reason of an exception is replaced by an example (Q121).
 
 ### 3.3b `school_level`, `school_setting` and the view `patron_class`
 
@@ -656,15 +763,16 @@ data: a renamed group or level shows its new name. History uses the loan snapsho
 |---|---|---|---|---|
 | `id` | integer | no | autoincrement | PK |
 | `loan_id` | integer | no | | FK `loan.id` ON DELETE CASCADE |
-| `type` | text | no | | CHECK `issue`, `renew`, `return`, `lost`, `found`, `override`, `notice_printed` |
+| `type` | text | no | | CHECK `issue`, `renew`, `return`, `lost`, `found`, `override`, `notice_printed`, `due_change` |
 | `at` | text | no | now | |
 | `by_user_id` | integer | yes | | FK `staff_user.id` |
 | `details` | text (JSON) | yes | | see below |
 
 - **Indexes:** `loan_event_loan` (`loan_id`).
 - **Checks:** `loan_event_type_check`.
-- **`details` by type** (from the writers in `circulation.ts`, `loan-insert.ts`, `catalog-items.ts`, `loan-lists.ts`, `imports/loans.ts`):
-  `renew` → `{ from, to }` (old and new due date); `override` → `{ reason }`, plus `renewal: true` on a renewal;
+- **`details` by type** (from the writers in `circulation.ts`, `loan-insert.ts`, `catalog-items.ts`, `loan-lists.ts`, `imports/loans.ts`, `class-visits.ts`):
+  `renew` → `{ from, to }` (old and new due date); `due_change` → `{ from, to }` (the due date moved to a visit of the
+  class after its timetable changed, step 9.70; not a renewal: the count stays); `override` → `{ reason }`, plus `renewal: true` on a renewal;
   `lost` → `{ reason }` or NULL; `issue` from a loan import → `{ imported: <import_batch.id> }`; `return`, `found`,
   `notice_printed` → NULL. A `found` event is attached to the copy's open loan, or its most recent one, when a lost copy
   is checked in. Re-opening a returned loan for a renewal deletes its `return` events.
@@ -1159,6 +1267,6 @@ truncated. Rows identify patrons only by `entity_id`.
 
 No soft deletes, except patron anonymization. Hard deletes are limited to: a `biblio` with no copies, an `item` never
 lent, a same-day loan undo, print lists and their entries, wishes (deleted or catalogued), archived staff notes (by the administrator), class pictures of the census
-and their frames (§3.12a), expired sessions, old cache rows
+and their frames (§3.12a), the weekly visits of the classes and their exceptions (§3.3c; the visits made are kept), expired sessions, old cache rows
 and audit rows past retention (the last three by the daily housekeeping job, `services/housekeeping.ts`).
 Staff accounts are deactivated, never deleted.

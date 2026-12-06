@@ -28,7 +28,10 @@ backup sono a posto, e guida le prove con la stampante, la fotocamera e il letto
 Il Banco prestiti si usa con il lettore di codici a barre: si legge la tessera, poi i libri. Permette di prestare,
 restituire e rinnovare, di restituire un libro e prestarne subito un altro, e di prestare a chi non ha con sé la tessera
 o una copia senza etichetta. Mostra i libri in prestito e stampa i solleciti raggruppati per classe. Raccoglie anche la
-lista dei libri desiderati e il calendario con le chiusure, di cui le scadenze tengono conto.
+lista dei libri desiderati e il calendario con le chiusure, di cui le scadenze tengono conto. Per le scuole in cui una
+classe viene in biblioteca con l'insegnante in giorni fissi, si possono accendere le visite delle classi: un orario
+settimanale, il banco che segue la classe alunno per alunno, prestiti che scadono alla visita successiva e un registro
+delle visite fatte.
 
 ## Catalogo
 

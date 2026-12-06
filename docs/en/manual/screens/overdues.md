@@ -23,6 +23,11 @@ At the top, in the settings panel:
 - **One page per class**: each class on its own sheet, to hand to the teacher. The initial value is the one set by the
   administrator (**One page per class**).
 
+When the visits of the classes are switched on, for the pupils of a class that has a visit timetable the **Minimum days
+late** do not apply: the late loan appears in the notices from the first visit of the class after the due date, that is
+when the class has skipped a visit. The teachers and the classes without a timetable follow the minimum days. With 0 all
+the late loans appear at once. The timetable is on the [Visits](visits.md) page.
+
 ## Summary
 
 Under the settings the summary says how much there is to remind: "`<n>` overdue loans in `<m>` groups". If no loan
@@ -62,3 +67,4 @@ date is then seen in the **Last notice** column of [Books on loan](loans.md). Th
 - [Print the overdue notices](../guides/overdue-reminders.md)
 - [Books on loan](loans.md)
 - [Returns](checkin.md)
+- [Visits](visits.md)

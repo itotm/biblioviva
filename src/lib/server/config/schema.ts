@@ -2,6 +2,7 @@
 // Valibot schema of config.json (PLAN.md Appendix A). Unknown keys (e.g. `_comment*`) are dropped.
 import { PERFORMANCE_PROFILES } from "#lib/shared/performance.js";
 import { WEEK_STARTS } from "#lib/shared/calendar-core.js";
+import { MAX_VISITS_PER_LOAN, VISIT_DUE_MODES } from "#lib/shared/class-visits.js";
 import * as v from "valibot";
 import { configCode as code, isoDay, levelCode, localeCode } from "#lib/shared/input-schemas.js";
 import { AREA_STYLES, DEFAULT_THEME, THEMES } from "#lib/shared/theme-palette.js";
@@ -269,6 +270,20 @@ export const configSchema = v.object({
 		blockIfOverdue: v.optional(v.boolean(), false),
 		hardDueDate: v.optional(v.nullable(isoDay), null),
 		receipts: v.optional(v.boolean(), false),
+		/**
+		 * The visits of the classes to the library (step 9.70): off, nothing of them is shown and
+		 * every due date follows the loan rules. The timetable itself is data (`class_visit_slot`).
+		 */
+		classVisits: v.optional(
+			v.object({
+				enabled: v.optional(v.boolean(), false),
+				/** `rule`: the days of the loan rule; `visit`: a visit of the borrower's class. */
+				dueAt: v.optional(v.picklist(VISIT_DUE_MODES), "rule"),
+				/** With `visit`: the loan is due at this visit after the day of the loan. */
+				visitsPerLoan: v.optional(v.pipe(positiveInt, v.maxValue(MAX_VISITS_PER_LOAN)), 1),
+			}),
+			{},
+		),
 	}),
 	calendar: v.object({
 		weeklyClosedDays: v.optional(

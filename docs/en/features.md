@@ -27,7 +27,10 @@ in order, and guides the tests with the printer, the camera and the barcode scan
 The circulation desk is used with the barcode scanner: the card is read, then the books. It lends, returns and renews,
 returns a book and lends another one at once, and lends to a patron who does not have the card with them or a copy
 without a label. It shows the books on loan and prints the overdue notices grouped by class. It also keeps the list of
-wished-for books and the calendar with the closures, which the due dates take into account.
+wished-for books and the calendar with the closures, which the due dates take into account. For schools where a class
+comes to the library with the teacher on fixed days, the visits of the classes can be switched on: a weekly timetable,
+the desk that follows the class pupil by pupil, loans that fall due at the next visit and a register of the visits
+made.
 
 ## Catalogue
 

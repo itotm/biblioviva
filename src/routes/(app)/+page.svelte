@@ -17,6 +17,8 @@
 	import logoMark from "#lib/assets/logo-mark.webp";
 	import LabelPrintDialog from "#lib/components/catalog/LabelPrintDialog.svelte";
 	import TodayActivity from "#lib/components/circulation/TodayActivity.svelte";
+	import TodayVisits from "#lib/components/visits/TodayVisits.svelte";
+	import { classVisitsOn } from "#lib/ui/features.js";
 	import type { Permission } from "#lib/shared/permissions.js";
 	import { ICON_SIZE, icons, type IconName } from "#lib/ui/icons.js";
 	import Alert from "#lib/ui/Alert.svelte";
@@ -324,6 +326,11 @@
 				</Button>
 			</Row>
 		</Card>
+	{/if}
+
+	{#if classVisitsOn() && can("loans")}
+		<!-- the classes that come to the library today (9.70): only on the days one does -->
+		<TodayVisits hideEmpty link />
 	{/if}
 
 	{#if data.upcoming}

@@ -12,6 +12,7 @@ the **Calendar** tab of the circulation desk; the others open it from the **Open
 1. Title and [New date](#new-date) button.
 1. [Choosing the year](#choosing-the-year).
 1. [Settings and legend](#settings-and-legend).
+1. [Visit timetable](#visit-timetable): only with the visits of the classes switched on.
 1. [Months](#months).
 1. [Dates to remember](#dates-to-remember).
 
@@ -46,6 +47,14 @@ The legend explains the signs of the days: **Weekly closing day** (grey), **Holi
 (yellow) and **Date to remember** (bold number, coloured and underlined). The signs are always accompanied by a written
 list under the month.
 
+## Visit timetable
+
+When the visits of the classes are switched on and the timetable has at least one visit, above the months the **Visit
+timetable** panel appears, with the sentence “The class visits follow the weekly timetable; under each month the
+cancelled and moved visits.” and the weekly visits, one column for each day. Every account sees it, and cannot change
+it from here: the timetable is written by the administrator in the [Visits](visits.md) page, where it is described. With
+the visits off the panel does not appear.
+
 ## Months
 
 Each month has its own tile with the name of the month and the number of open days ("`<n>` open days"). Weeks start
@@ -56,6 +65,9 @@ Under the grid appear:
 
 - the list of the month's closures, with the period and the reason ("Tue 8 Dec · Immaculate Conception"); consecutive
   days closed for the same reason are joined on one line;
+- the cancelled or moved visits of the month, when the visits of the classes are switched on, with the class, the day and
+  the reason (“Tue 8 Dec: visit cancelled”); a moved visit appears both in the month of the cancelled day and in that of
+  the new day;
 - the list of the dates to remember, described below.
 
 The national holidays are New Year's Day, Epiphany, Easter Monday, Liberation Day, Labour Day, Republic Day,
@@ -94,6 +106,7 @@ Dates to remember do not change the due dates of loans and do not close the libr
 
 ## Related pages
 
+- [Visits](visits.md)
 - [Mark closures in the calendar](../guides/mark-closures.md)
 - [Set the school calendar](../../admin/guides/set-the-calendar.md)
 - [Dashboard](dashboard.md)

@@ -61,7 +61,9 @@ Il riepilogo elenca quello che succederà:
 - quanti ripetono l'anno;
 - quanti cambiano classe;
 - quante classi si chiudono e vengono archiviate (solo se ce ne sono);
-- quanti lasciano la scuola e vedono i loro dati cancellati (in rosso).
+- quanti lasciano la scuola e vedono i loro dati cancellati (in rosso);
+- con le visite delle classi accese e un orario scritto, quante visite settimanali vengono tolte dall'orario: «L'orario
+  delle visite delle classi viene svuotato (`<n>` visite settimanali): va scritto di nuovo per il nuovo anno».
 
 Se l'ultimo avanzamento è stato fatto meno di sei mesi prima, il riepilogo aggiunge una casella da spuntare per
 confermare di volerlo ripetere; senza spunta il pulsante **Avanza di classe** resta spento. **Avanza di classe** esegue la
@@ -79,7 +81,10 @@ procedura. Un riquadro rosso riporta l'errore se l'esecuzione non riesce.
 ## Passo Completato
 
 Al termine la pagina riassume quanti studenti sono passati, ripetono o hanno cambiato classe, quante classi sono
-avanzate e quante archiviate, quanti studenti hanno lasciato la scuola. Il testo ricorda i passi successivi: creare le
+avanzate e quante archiviate, quanti studenti hanno lasciato la scuola e, con le visite delle classi accese e un orario
+scritto, quante visite settimanali sono state tolte dall'orario: «Orario delle visite svuotato (`<n>` visite
+settimanali): scriverlo di nuovo in Prestiti → Visite». Il testo ricorda i passi successivi: creare le
 nuove classi prime, se servono ([Classi](classes.md)), e importare i nuovi studenti con il pulsante **Importa i nuovi
 studenti**, che apre l'importazione degli studenti ([Importazioni](imports.md); guida [Importare gli
-alunni](../guides/import-students.md)).
+alunni](../guides/import-students.md)). L'orario delle visite si scrive di nuovo come in [Organizzare le visite delle
+classi](../guides/class-visits.md).

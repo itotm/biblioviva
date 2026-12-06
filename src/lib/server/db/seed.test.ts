@@ -73,6 +73,19 @@ describe("seed", () => {
 			),
 		).toBe(4);
 		expect(count("SELECT COUNT(*) AS n FROM calendar_event WHERE ends_on IS NOT NULL")).toBe(1);
+		// the weekly visits of the classes (9.70): one per class of the school, Monday to Friday,
+		// no two classes at the same time
+		expect(count("SELECT COUNT(*) AS n FROM class_visit_slot")).toBe(
+			count("SELECT COUNT(*) AS n FROM class_group WHERE kind = 'students'"),
+		);
+		expect(
+			count("SELECT COUNT(*) AS n FROM class_visit_slot WHERE weekday NOT BETWEEN 1 AND 5"),
+		).toBe(0);
+		expect(
+			count(
+				"SELECT COUNT(*) AS n FROM (SELECT 1 FROM class_visit_slot GROUP BY weekday, starts_at HAVING COUNT(*) > 1)",
+			),
+		).toBe(0);
 		// a few translations carry their original title (9.23)
 		expect(count("SELECT COUNT(*) AS n FROM biblio WHERE original_title IS NOT NULL")).toBe(8);
 		expect(

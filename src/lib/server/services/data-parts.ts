@@ -7,7 +7,8 @@
 // before it commits: loans without their patrons or copies are refused with what to add. Photos
 // and covers are files (DATA_DIR/uploads/patrons, /covers), restored by the archive services; the
 // class pictures of the census (Phase 13) are files too (uploads/class-sheets) with their rows in the
-// photos part. The classes (Phase 12) travel with the patrons. Every table of the database is in a
+// photos part. The classes (Phase 12) travel with the patrons, and so do the timetable of their visits
+// and the visits made (9.70). Every table of the database is in a
 // part or in `TABLES_THAT_NEVER_TRAVEL`, which a test checks.
 import { Database } from "bun:sqlite";
 import type { Db } from "#lib/server/db/client.js";
@@ -38,9 +39,17 @@ const PART_ROWS: Record<Exclude<DataPart, "covers">, PartRows> = {
 			["sequence", "name LIKE 'item\\_%' ESCAPE '\\'"],
 		],
 	},
-	// the classes (Phase 12) the patrons are in: archived ones included, the teachers groups too
+	// the classes (Phase 12) the patrons are in: archived ones included, the teachers groups too,
+	// with the timetable of their visits and the visits made (9.70)
 	patrons: {
-		tables: ["patron", "class_group_level", "class_group"],
+		tables: [
+			"class_visit",
+			"class_visit_skip",
+			"class_visit_slot",
+			"patron",
+			"class_group_level",
+			"class_group",
+		],
 		counted: "patron",
 		rows: [
 			["import_batch", "kind = 'patrons'"],
@@ -115,12 +124,17 @@ const STAFF_COLUMNS: [string, string][] = [
 	["note", "archived_by"],
 	["calendar_event", "created_by"],
 	["calendar_event", "updated_by"],
+	["class_visit", "opened_by"],
+	["class_visit_skip", "created_by"],
 ];
 
 const TABLE_PART: Record<string, DataPart> = {
 	patron: "patrons",
 	class_group: "patrons",
 	class_group_level: "patrons",
+	class_visit_slot: "patrons",
+	class_visit_skip: "patrons",
+	class_visit: "patrons",
 	biblio: "catalog",
 	item: "catalog",
 	loan: "loans",

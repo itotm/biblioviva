@@ -191,7 +191,7 @@
 		},
 		"circulation": {
 			"title": "Loans",
-			"description": "Loan and renewal rules, due dates, notices, receipts."
+			"description": "Loan and renewal rules, due dates, notices, receipts, class visits."
 		},
 		"calendar": {
 			"title": "Calendar",
@@ -411,7 +411,7 @@
 				},
 				"minDays": {
 					"label": "Days late before a notice",
-					"hint": "A loan appears in the notices only after these days of delay (0 = at once)."
+					"hint": "A loan appears in the notices only after these days of delay (0 = at once). With the class visits on, for a class with a timetable its first visit after the due date counts instead."
 				}
 			},
 			"blockIfOverdue": {
@@ -425,6 +425,20 @@
 			"receipts": {
 				"label": "Loan receipt",
 				"hint": "Shows the button that prints the receipt at the loans desk."
+			},
+			"classVisits": {
+				"enabled": {
+					"label": "Class visits",
+					"hint": "For schools where the classes come to the library with their teacher on fixed days: switches on the page Visits with the weekly timetable, the visit of a class at the loans desk and the register of the visits."
+				},
+				"dueAt": {
+					"label": "Due date of the loans of classes with visits",
+					"hint": "For the pupils of a class that has a timetable of visits: the due date follows the loan rules, or falls on the day of a visit of the class."
+				},
+				"visitsPerLoan": {
+					"label": "Visits a loan lasts",
+					"hint": "With the due date at the visit: 1 = the book comes back at the next visit, 2 = at the one after, and so on. Closed days and cancelled visits do not count."
+				}
 			}
 		},
 		"calendar": {
@@ -827,6 +841,12 @@
 			"renewFrom": {
 				"today": "The day of the renewal",
 				"dueDate": "The current due date"
+			},
+			"classVisits": {
+				"dueAt": {
+					"rule": "By the loan rules",
+					"visit": "At the class's visit"
+				}
 			}
 		},
 		"metadata": {
@@ -903,6 +923,9 @@
 			},
 			"overdueNotice": {
 				"title": "Overdue notices"
+			},
+			"classVisits": {
+				"title": "Class visits"
 			}
 		},
 		"cards": {

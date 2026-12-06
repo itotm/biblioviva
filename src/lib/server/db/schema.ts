@@ -35,6 +35,8 @@ export const LOAN_EVENT_TYPES = [
 	"found",
 	"override",
 	"notice_printed",
+	// the due date moved with the timetable of the class's visits (step 9.70)
+	"due_change",
 ] as const;
 export const IMPORT_KINDS = ["patrons", "catalog", "loans"] as const;
 export const PRINT_LIST_KINDS = ["patrons", "items"] as const;
@@ -536,6 +538,106 @@ export const calendarEvent = sqliteTable(
 			"calendar_event_period_check",
 			sql`${t.endsOn} is null or ${t.endsOn} > ${t.startsOn}`,
 		),
+	],
+);
+
+/**
+ * A weekly visit of a class to the library (step 9.70): the class comes on a day of the week at a
+ * time, every week or every few weeks from its first week. Written by the administrator; the class
+ * upgrade empties the timetable.
+ */
+export const classVisitSlot = sqliteTable(
+	"class_visit_slot",
+	{
+		id: integer("id").primaryKey({ autoIncrement: true }),
+		classGroupId: integer("class_group_id")
+			.notNull()
+			.references(() => classGroup.id, { onDelete: "cascade" }),
+		/** 0 = Sunday … 6 = Saturday, as `calendar.weeklyClosedDays`. */
+		weekday: integer("weekday").notNull(),
+		/** `HH:MM` in the library's time zone. */
+		startsAt: text("starts_at").notNull(),
+		endsAt: text("ends_at"),
+		/** 1 = every week, 2 = every other week… counted from `starts_on`. */
+		everyWeeks: integer("every_weeks").notNull().default(1),
+		/** The first week of the visits; NULL: every week, with no beginning. */
+		startsOn: text("starts_on"),
+		...timestamps,
+	},
+	(t) => [
+		uniqueIndex("class_visit_slot_unique").on(t.classGroupId, t.weekday, t.startsAt),
+		check("class_visit_slot_weekday_check", sql`${t.weekday} BETWEEN 0 AND 6`),
+		check("class_visit_slot_weeks_check", sql`${t.everyWeeks} BETWEEN 1 AND 4`),
+		check(
+			"class_visit_slot_first_check",
+			sql`${t.everyWeeks} = 1 OR ${t.startsOn} IS NOT NULL`,
+		),
+		check(
+			"class_visit_slot_end_check",
+			sql`${t.endsAt} IS NULL OR ${t.endsAt} > ${t.startsAt}`,
+		),
+	],
+);
+
+/**
+ * A visit of a class that does not take place on its day (step 9.70): cancelled, or moved to
+ * another day (and time). The closed days of the calendar need no row.
+ */
+export const classVisitSkip = sqliteTable(
+	"class_visit_skip",
+	{
+		id: integer("id").primaryKey({ autoIncrement: true }),
+		classGroupId: integer("class_group_id")
+			.notNull()
+			.references(() => classGroup.id, { onDelete: "cascade" }),
+		skippedOn: text("skipped_on").notNull(),
+		/** NULL: cancelled. */
+		movedTo: text("moved_to"),
+		/** `HH:MM` on the new day; NULL: the time of the weekly visit. */
+		movedStartsAt: text("moved_starts_at"),
+		reason: text("reason"),
+		createdBy: integer("created_by").references(() => staffUser.id),
+		...timestamps,
+	},
+	(t) => [
+		uniqueIndex("class_visit_skip_unique").on(t.classGroupId, t.skippedOn),
+		check(
+			"class_visit_skip_moved_check",
+			sql`${t.movedTo} IS NULL OR ${t.movedTo} <> ${t.skippedOn}`,
+		),
+		check(
+			"class_visit_skip_time_check",
+			sql`${t.movedStartsAt} IS NULL OR ${t.movedTo} IS NOT NULL`,
+		),
+	],
+);
+
+/**
+ * A visit that took place (step 9.70): the desk opened it for the class on a day. The label of the
+ * class is a photo of that day (the class moves up every year); the counts of the loans and the
+ * returns of its pupils on that day are written when the visit is closed.
+ */
+export const classVisit = sqliteTable(
+	"class_visit",
+	{
+		id: integer("id").primaryKey({ autoIncrement: true }),
+		classGroupId: integer("class_group_id")
+			.notNull()
+			.references(() => classGroup.id),
+		visitedOn: text("visited_on").notNull(),
+		classLabel: text("class_label").notNull(),
+		schoolYear: text("school_year").notNull(),
+		openedAt: text("opened_at").notNull().default(now),
+		openedBy: integer("opened_by").references(() => staffUser.id),
+		/** NULL while the visit is going on. */
+		closedAt: text("closed_at"),
+		loans: integer("loans").notNull().default(0),
+		returns: integer("returns").notNull().default(0),
+		...timestamps,
+	},
+	(t) => [
+		uniqueIndex("class_visit_unique").on(t.classGroupId, t.visitedOn),
+		index("class_visit_day").on(t.visitedOn),
 	],
 );
 

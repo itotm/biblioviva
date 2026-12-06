@@ -32,6 +32,7 @@ import {
 	calendarEvent,
 	classGroup,
 	classGroupLevel,
+	classVisitSlot,
 	item,
 	loan,
 	loanEvent,
@@ -233,6 +234,11 @@ export function seedDatabase(db: Db, options: SeedOptions = {}): SeedSummary {
 			.where(eq(staffUser.username, username))
 			.get()?.id ?? null;
 
+	// the classes of the first stage of the school (the youngest pupils), in the order they are made:
+	// the ones with a weekly visit to the library (step 9.70)
+	const visitClasses: number[] = [];
+	const firstStage = school.stages[0]?.code;
+
 	db.transaction(() => {
 		// --- Classes (Phase 12): one per level and name, and the teachers group
 		const stamp = `${o.today}T07:00:00.000Z`;
@@ -249,6 +255,9 @@ export function seedDatabase(db: Db, options: SeedOptions = {}): SeedSummary {
 			for (const level of g.levels) {
 				db.insert(classGroupLevel).values({ groupId: row.id, levelCode: level }).run();
 				slots.push({ groupId: row.id, name: g.name, level });
+			}
+			if (g.levels.every((code) => levelOf(school, code)?.stage === firstStage)) {
+				visitClasses.push(row.id);
 			}
 			if (!nameOrder.includes(g.name)) {
 				nameOrder.push(g.name);
@@ -848,6 +857,26 @@ export function seedDatabase(db: Db, options: SeedOptions = {}): SeedSummary {
 			},
 		])
 		.run();
+
+	// the weekly visits of the classes (step 9.70): one class after the other from Monday to Friday,
+	// an hour each from nine o'clock; they count only while `circulation.classVisits` is on
+	if (visitClasses.length > 0) {
+		db.insert(classVisitSlot)
+			.values(
+				visitClasses.map((classGroupId, i) => {
+					const hour = 9 + (Math.floor(i / 5) % 4);
+					return {
+						classGroupId,
+						weekday: 1 + (i % 5),
+						startsAt: `${String(hour).padStart(2, "0")}:00`,
+						endsAt: `${String(hour + 1)}:00`,
+						createdAt: at(0, "07:00:00"),
+						updatedAt: at(0, "07:00:00"),
+					};
+				}),
+			)
+			.run();
+	}
 
 	rebuildFts(db.$client);
 	return summary;

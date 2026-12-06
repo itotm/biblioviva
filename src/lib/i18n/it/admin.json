@@ -509,14 +509,16 @@
 			"closing": "{{count}} {{count:plural; one:classe si chiude e viene archiviata; other:classi si chiudono e vengono archiviate;}}",
 			"remove": "{{count}} {{count:plural; one:lascia la scuola e i suoi dati vengono cancellati; other:lasciano la scuola e i loro dati vengono cancellati;}}",
 			"recent": "L'ultimo avanzamento è stato fatto il {{date}}, meno di sei mesi fa. Confermo di volerlo ripetere.",
-			"run": "Avanza di classe"
+			"run": "Avanza di classe",
+			"visits": "L'orario delle visite delle classi viene svuotato ({{count}} {{count:plural; one:visita settimanale; other:visite settimanali;}}): va scritto di nuovo per il nuovo anno"
 		},
 		"done": {
 			"title": "Avanzamento completato",
 			"advanced": "{{count}} {{count:plural; one:classe è passata; other:classi sono passate;}} all'anno successivo",
 			"archived": "{{count}} {{count:plural; one:classe archiviata; other:classi archiviate;}}",
 			"text": "Passi successivi: creare le nuove classi prime, se necessarie, e importare i nuovi studenti con la sincronizzazione.",
-			"import": "Importa i nuovi studenti"
+			"import": "Importa i nuovi studenti",
+			"visits": "Orario delle visite svuotato ({{count}} {{count:plural; one:visita settimanale; other:visite settimanali;}}): scriverlo di nuovo in Prestiti → Visite"
 		},
 		"errors": {
 			"blocked": "Qualche studente che esce ha ancora libri in prestito.",

@@ -79,6 +79,7 @@ export const SCREEN_HELP: Readonly<
 	"/(app)/circulation/checkin": { page: "manual/checkin/" },
 	"/(app)/circulation/loans": { page: "manual/loans/" },
 	"/(app)/circulation/overdues": { page: "manual/overdues/" },
+	"/(app)/circulation/visits": { page: "manual/visits/" },
 	"/(app)/wishlist": { page: "manual/wishlist/" },
 	"/(app)/calendar": { page: "manual/calendar/" },
 	// Catalogo

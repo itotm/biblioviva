@@ -5,6 +5,7 @@
      print. "Stampa solleciti" opens the printable notices, "Segna solleciti stampati" records the
      date on the loans shown. -->
 <script lang="ts">
+	import { classVisitsOn } from "#lib/ui/features.js";
 	import { resolve } from "$app/paths";
 	import { useI18n } from "#lib/i18n/context.js";
 	import { useFormat } from "#lib/ui/format.js";
@@ -92,7 +93,14 @@
 				{i18n.t("circulation.overdues.pageBreak")}
 			</Checkbox>
 		</Row>
-		<Hint>{i18n.t("circulation.overdues.minDaysHint")}</Hint>
+		<Hint>
+			{i18n.t("circulation.overdues.minDaysHint")}
+			{#if classVisitsOn() && days > 0}
+				<span data-testid="overdues-visits-hint">
+					{i18n.t("circulation.overdues.visitsHint")}
+				</span>
+			{/if}
+		</Hint>
 		<Row>
 			<Button
 				variant="primary"

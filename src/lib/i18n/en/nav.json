@@ -21,7 +21,8 @@
 			"loans": "Books on loan",
 			"overdues": "Overdue notices",
 			"wishlist": "Wishlist",
-			"calendar": "Calendar"
+			"calendar": "Calendar",
+			"visits": "Visits"
 		},
 		"catalog": {
 			"label": "Catalogue pages",

@@ -18,6 +18,7 @@ backups) a small question-mark icon opens the section of the page that explains 
 - [Return a book](guides/return-a-book.md)
 - [Return a book and lend another one at once](guides/return-and-lend.md)
 - [Renew a loan](guides/renew-a-loan.md)
+- [Follow the visit of a class](guides/class-visit.md)
 - [Lend to a patron who does not have the card with them](guides/lend-without-card.md)
 - [Lend or return a copy without a label](guides/book-without-label.md)
 - [Check the books on loan](guides/open-loans.md)
@@ -60,8 +61,8 @@ backups) a small question-mark icon opens the section of the page that explains 
 
 - [Dashboard](screens/dashboard.md)
 - Circulation desk: [Loans](screens/checkout.md), [Returns](screens/checkin.md),
-  [Books on loan](screens/loans.md), [Overdue notices](screens/overdues.md), [Wishlist](screens/wishlist.md),
-  [Calendar](screens/calendar.md)
+  [Books on loan](screens/loans.md), [Overdue notices](screens/overdues.md), [Visits](screens/visits.md),
+  [Wishlist](screens/wishlist.md), [Calendar](screens/calendar.md)
 - Catalogue: [Catalogue](screens/catalog.md), [Book record](screens/book-record.md),
   [New book](screens/new-book.md), [To classify](screens/to-classify.md), [Stocktaking](screens/inventory.md)
 - Patrons: [Patrons](screens/patrons.md), [Patron record](screens/patron-record.md),

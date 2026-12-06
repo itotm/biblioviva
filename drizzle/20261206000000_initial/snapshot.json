@@ -1,7 +1,7 @@
 {
   "version": "7",
   "dialect": "sqlite",
-  "id": "2712bf21-b29b-404d-a5e5-3bd6d42e0ecb",
+  "id": "c279a82a-5846-4be3-a430-29b781a44e1a",
   "prevIds": [
     "00000000-0000-0000-0000-000000000000"
   ],
@@ -32,6 +32,18 @@
     },
     {
       "name": "class_photo_sheet",
+      "entityType": "tables"
+    },
+    {
+      "name": "class_visit",
+      "entityType": "tables"
+    },
+    {
+      "name": "class_visit_skip",
+      "entityType": "tables"
+    },
+    {
+      "name": "class_visit_slot",
       "entityType": "tables"
     },
     {
@@ -918,6 +930,306 @@
     },
     {
       "table": "class_photo_sheet",
+      "name": "updated_at",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": "(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))",
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "class_visit",
+      "name": "id",
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": true,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "class_visit",
+      "name": "class_group_id",
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "class_visit",
+      "name": "visited_on",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "class_visit",
+      "name": "class_label",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "class_visit",
+      "name": "school_year",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "class_visit",
+      "name": "opened_at",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": "(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))",
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "class_visit",
+      "name": "opened_by",
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "class_visit",
+      "name": "closed_at",
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "class_visit",
+      "name": "loans",
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": "0",
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "class_visit",
+      "name": "returns",
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": "0",
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "class_visit",
+      "name": "created_at",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": "(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))",
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "class_visit",
+      "name": "updated_at",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": "(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))",
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "class_visit_skip",
+      "name": "id",
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": true,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "class_visit_skip",
+      "name": "class_group_id",
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "class_visit_skip",
+      "name": "skipped_on",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "class_visit_skip",
+      "name": "moved_to",
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "class_visit_skip",
+      "name": "moved_starts_at",
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "class_visit_skip",
+      "name": "reason",
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "class_visit_skip",
+      "name": "created_by",
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "class_visit_skip",
+      "name": "created_at",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": "(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))",
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "class_visit_skip",
+      "name": "updated_at",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": "(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))",
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "class_visit_slot",
+      "name": "id",
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": true,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "class_visit_slot",
+      "name": "class_group_id",
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "class_visit_slot",
+      "name": "weekday",
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "class_visit_slot",
+      "name": "starts_at",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "class_visit_slot",
+      "name": "ends_at",
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "class_visit_slot",
+      "name": "every_weeks",
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": "1",
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "class_visit_slot",
+      "name": "starts_on",
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "class_visit_slot",
+      "name": "created_at",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": "(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))",
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "class_visit_slot",
       "name": "updated_at",
       "type": "text",
       "notNull": true,
@@ -2765,6 +3077,78 @@
       "entityType": "indexes"
     },
     {
+      "table": "class_visit",
+      "name": "class_visit_unique",
+      "columns": [
+        {
+          "value": "class_group_id",
+          "isExpression": false
+        },
+        {
+          "value": "visited_on",
+          "isExpression": false
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "origin": "manual",
+      "entityType": "indexes"
+    },
+    {
+      "table": "class_visit",
+      "name": "class_visit_day",
+      "columns": [
+        {
+          "value": "visited_on",
+          "isExpression": false
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "origin": "manual",
+      "entityType": "indexes"
+    },
+    {
+      "table": "class_visit_skip",
+      "name": "class_visit_skip_unique",
+      "columns": [
+        {
+          "value": "class_group_id",
+          "isExpression": false
+        },
+        {
+          "value": "skipped_on",
+          "isExpression": false
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "origin": "manual",
+      "entityType": "indexes"
+    },
+    {
+      "table": "class_visit_slot",
+      "name": "class_visit_slot_unique",
+      "columns": [
+        {
+          "value": "class_group_id",
+          "isExpression": false
+        },
+        {
+          "value": "weekday",
+          "isExpression": false
+        },
+        {
+          "value": "starts_at",
+          "isExpression": false
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "origin": "manual",
+      "entityType": "indexes"
+    },
+    {
       "table": "inventory_scan",
       "name": "inventory_scan_unique",
       "columns": [
@@ -3382,6 +3766,81 @@
       "entityType": "fks"
     },
     {
+      "table": "class_visit",
+      "name": "fk_class_visit_class_group_id_class_group_id_fk",
+      "columns": [
+        "class_group_id"
+      ],
+      "tableTo": "class_group",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "nameExplicit": false,
+      "entityType": "fks"
+    },
+    {
+      "table": "class_visit",
+      "name": "fk_class_visit_opened_by_staff_user_id_fk",
+      "columns": [
+        "opened_by"
+      ],
+      "tableTo": "staff_user",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "nameExplicit": false,
+      "entityType": "fks"
+    },
+    {
+      "table": "class_visit_skip",
+      "name": "fk_class_visit_skip_class_group_id_class_group_id_fk",
+      "columns": [
+        "class_group_id"
+      ],
+      "tableTo": "class_group",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "nameExplicit": false,
+      "entityType": "fks"
+    },
+    {
+      "table": "class_visit_skip",
+      "name": "fk_class_visit_skip_created_by_staff_user_id_fk",
+      "columns": [
+        "created_by"
+      ],
+      "tableTo": "staff_user",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "nameExplicit": false,
+      "entityType": "fks"
+    },
+    {
+      "table": "class_visit_slot",
+      "name": "fk_class_visit_slot_class_group_id_class_group_id_fk",
+      "columns": [
+        "class_group_id"
+      ],
+      "tableTo": "class_group",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "nameExplicit": false,
+      "entityType": "fks"
+    },
+    {
       "table": "import_batch",
       "name": "fk_import_batch_by_user_id_staff_user_id_fk",
       "columns": [
@@ -3761,6 +4220,33 @@
       "entityType": "pks"
     },
     {
+      "table": "class_visit",
+      "name": "class_visit_pk",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "table": "class_visit_skip",
+      "name": "class_visit_skip_pk",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "table": "class_visit_slot",
+      "name": "class_visit_slot_pk",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
       "table": "import_batch",
       "name": "import_batch_pk",
       "columns": [
@@ -3947,6 +4433,42 @@
       "entityType": "checks"
     },
     {
+      "table": "class_visit_skip",
+      "name": "class_visit_skip_moved_check",
+      "value": "\"moved_to\" IS NULL OR \"moved_to\" <> \"skipped_on\"",
+      "entityType": "checks"
+    },
+    {
+      "table": "class_visit_skip",
+      "name": "class_visit_skip_time_check",
+      "value": "\"moved_starts_at\" IS NULL OR \"moved_to\" IS NOT NULL",
+      "entityType": "checks"
+    },
+    {
+      "table": "class_visit_slot",
+      "name": "class_visit_slot_weekday_check",
+      "value": "\"weekday\" BETWEEN 0 AND 6",
+      "entityType": "checks"
+    },
+    {
+      "table": "class_visit_slot",
+      "name": "class_visit_slot_weeks_check",
+      "value": "\"every_weeks\" BETWEEN 1 AND 4",
+      "entityType": "checks"
+    },
+    {
+      "table": "class_visit_slot",
+      "name": "class_visit_slot_first_check",
+      "value": "\"every_weeks\" = 1 OR \"starts_on\" IS NOT NULL",
+      "entityType": "checks"
+    },
+    {
+      "table": "class_visit_slot",
+      "name": "class_visit_slot_end_check",
+      "value": "\"ends_at\" IS NULL OR \"ends_at\" > \"starts_at\"",
+      "entityType": "checks"
+    },
+    {
       "table": "import_batch",
       "name": "import_batch_kind_check",
       "value": "kind IN ('patrons', 'catalog', 'loans')",
@@ -3967,7 +4489,7 @@
     {
       "table": "loan_event",
       "name": "loan_event_type_check",
-      "value": "type IN ('issue', 'renew', 'return', 'lost', 'found', 'override', 'notice_printed')",
+      "value": "type IN ('issue', 'renew', 'return', 'lost', 'found', 'override', 'notice_printed', 'due_change')",
       "entityType": "checks"
     },
     {

@@ -12,6 +12,16 @@ export function featureOn(feature: Feature, config: AppConfig = getConfig()): bo
 	return config[feature].enabled;
 }
 
+/**
+ * A 404 while the visits of the classes are switched off (`circulation.classVisits.enabled`,
+ * step 9.70): the first line after `requireUser` of their page and remote functions.
+ */
+export function requireClassVisits(config: AppConfig = getConfig()): void {
+	if (!config.circulation.classVisits.enabled) {
+		error(404, "class visits are switched off");
+	}
+}
+
 /** A 404 when the feature is switched off: the first line after `requireUser` of its endpoints. */
 export function requireFeature(feature: Feature): void {
 	if (!featureOn(feature)) {

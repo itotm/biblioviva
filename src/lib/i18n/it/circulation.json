@@ -107,7 +107,8 @@
 		"summary": "{{rows}} {{rows:plural; one:prestito; other:prestiti;}} in ritardo in {{groups}} {{groups:plural; one:gruppo; other:gruppi;}}",
 		"selected": "Stampa questo gruppo",
 		"lastNotice": "ultimo sollecito {{date}}",
-		"days": "{{days}} giorni"
+		"days": "{{days}} giorni",
+		"visitsHint": "Le classi con l'orario delle visite compaiono dalla loro prima visita dopo la scadenza, quando il libro non è tornato."
 	},
 	"statuses": {
 		"available": "disponibile",
@@ -320,6 +321,58 @@
 			"immaculate": "Immacolata",
 			"christmas": "Natale",
 			"stStephen": "Santo Stefano"
+		},
+		"visitsHint": "Le visite delle classi seguono l'orario settimanale; sotto ogni mese le visite annullate o spostate."
+	},
+	"visits": {
+		"today": {
+			"title": "Visite di oggi",
+			"none": "Oggi nessuna classe ha la visita in orario.",
+			"outside": "fuori orario",
+			"moved": "spostata",
+			"counts": "{{loans}} {{loans:plural; one:prestito; other:prestiti;}} · {{returns}} {{returns:plural; one:restituzione; other:restituzioni;}}",
+			"open": "Apri visita",
+			"resume": "Continua",
+			"reopen": "Riapri",
+			"other": "Altra classe",
+			"otherChoose": "Scegliere la classe",
+			"timetable": "Orario delle visite"
+		},
+		"timetable": {
+			"title": "Orario delle visite",
+			"hint": "Le classi vengono in biblioteca nei giorni e nelle ore dell'orario; nei giorni di chiusura la visita salta.",
+			"noVisits": "Nessuna visita.",
+			"closedDay": "Giorno di chiusura: la visita non si tiene.",
+			"every": "ogni {{count}} settimane",
+			"from": "dal {{date}}",
+			"edit": "Modifica la visita:"
+		},
+		"exceptions": {
+			"title": "Visite annullate o spostate",
+			"cancelled": "{{day}}: visita annullata",
+			"moved": "{{day}}: visita spostata a {{to}}",
+			"movedAt": "{{day}}: visita spostata a {{to}}, ore {{time}}",
+			"restore": "Rimetti la visita della {{name}} di {{day}}"
+		},
+		"desk": {
+			"title": "Visita della classe {{label}}",
+			"pupils": "{{count}} {{count:plural; one:alunno; other:alunni;}}",
+			"toBring": "{{count}} {{count:plural; one:libro; other:libri;}} da riportare",
+			"late": "{{count}} in ritardo",
+			"print": "Stampa per l'insegnante",
+			"close": "Chiudi visita",
+			"closed": "Visita della classe {{label}} chiusa: {{loans}} {{loans:plural; one:prestito; other:prestiti;}}, {{returns}} {{returns:plural; one:restituzione; other:restituzioni;}}.",
+			"roster": "Alunni della classe",
+			"rosterHint": "Scegliere l'alunno, oppure passare la sua tessera o il libro che riporta.",
+			"noPupils": "Nessun alunno in questa classe.",
+			"pupilToBring": "{{count}} da riportare",
+			"nothingToBring": "niente da riportare",
+			"returnedToday": "restituito oggi",
+			"takenToday": "preso oggi",
+			"current": "al banco",
+			"notFound": "La classe di questa visita non esiste o è archiviata.",
+			"failed": "Non è stato possibile leggere gli alunni della classe.",
+			"back": "Torna ai prestiti"
 		}
 	}
 }

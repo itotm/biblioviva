@@ -16,6 +16,7 @@ import {
 	todayActivity,
 } from "#lib/server/services/loan-lists.js";
 import { overdueGroupLabels } from "#lib/server/i18n/overdue-labels.js";
+import { visitNoticeDays } from "#lib/server/services/class-visits.js";
 import { groupOverdues } from "#lib/server/services/overdues.js";
 import { loanFiltersSchema, toLoanFilters } from "#lib/shared/loan-filters.js";
 import { dbId, dbIds } from "#lib/shared/input-schemas.js";
@@ -58,6 +59,8 @@ export const getOverdues = query(
 				minDays,
 				labels: await overdueGroupLabels(),
 				locale: getConfig().ui.locale,
+				// a class with visits: from its first visit after the due date (9.70)
+				noticeFrom: visitNoticeDays(getDb(), config),
 			}),
 		};
 	},

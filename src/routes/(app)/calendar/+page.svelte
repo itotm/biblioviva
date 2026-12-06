@@ -3,11 +3,15 @@
      days and the notable dates; every closure (days in a row for one reason on one line) and every
      date is listed under its month (colour is never the only cue). The accounts with `loans` add and
      edit the dates; the closures are edited in Administration, on the "Calendario" settings page
-     (step 11.5; no link from here, 9.13 round 25). -->
+     (step 11.5; no link from here, 9.13 round 25). While the visits of the classes are switched on
+     (9.70) the weekly timetable has its box over the months, and the cancelled and moved visits are
+     listed under theirs. -->
 <script lang="ts">
 	import { resolve } from "$app/paths";
 	import AreaTabs from "#lib/components/AreaTabs.svelte";
 	import CalendarEventDialog from "#lib/components/calendar/CalendarEventDialog.svelte";
+	import VisitExceptions from "#lib/components/visits/VisitExceptions.svelte";
+	import VisitTimetable from "#lib/components/visits/VisitTimetable.svelte";
 	import {
 		closureRuns,
 		weekOrder,
@@ -18,6 +22,9 @@
 	import { useI18n } from "#lib/i18n/context.js";
 	import { useFormat } from "#lib/ui/format.js";
 	import { getCalendarEvents } from "#lib/remote/calendar.remote.js";
+	import { getVisitExceptions, getVisitTimetable } from "#lib/remote/class-visits.remote.js";
+	import type { VisitSkipRow } from "#lib/server/services/class-visits.js";
+	import { classVisitsOn } from "#lib/ui/features.js";
 	import type { CalendarEventRow } from "#lib/server/services/calendar-events.js";
 	import PageHeader from "#lib/ui/PageHeader.svelte";
 	import { ICON_SIZE, icons } from "#lib/ui/icons.js";
@@ -34,6 +41,7 @@
 	const BackIcon = icons.back;
 	const AddIcon = icons.add;
 	const DateIcon = icons.calendarDate;
+	const VisitsIcon = icons.visits;
 	/** A notable date: the day's number extra bold, coloured and underlined, over the closure tints
 	 *  (9.13, round 24: the owner's choice among the marks drawn). */
 	const DATE_MARK =
@@ -45,6 +53,16 @@
 	const dates = $derived(events.current ?? []);
 	let dialog = $state(false);
 	let edited = $state<CalendarEventRow | null>(null);
+
+	// the visits of the classes (9.70), only while they are switched on: the weekly timetable in a
+	// box of its own, the cancelled and moved visits of the year under their months
+	const timetable = $derived(classVisitsOn() ? getVisitTimetable() : null);
+	const exceptions = $derived(classVisitsOn() ? getVisitExceptions(data.range) : null);
+	/** The exceptions touching a month: the day the visit was on, or the day it moved to. */
+	const exceptionsOf = (month: string): VisitSkipRow[] =>
+		(exceptions?.current ?? []).filter(
+			(s) => s.skippedOn.slice(0, 7) === month || s.movedTo?.slice(0, 7) === month,
+		);
 
 	/** The dates touching a month (`YYYY-MM`), a period in every month it crosses. */
 	const datesOf = (month: string): CalendarEventRow[] =>
@@ -182,6 +200,22 @@
 			{/each}
 		</Row>
 	</Card>
+	{#if timetable?.current && timetable.current.slots.length > 0}
+		{@const tt = timetable.current}
+		<Card gap="3" as="section" data-testid="calendar-visits">
+			<Row as="h2" align="center" gap="2" class="font-semibold">
+				<VisitsIcon size={ICON_SIZE.md} aria-hidden="true" />
+				{i18n.t("circulation.visits.timetable.title")}
+			</Row>
+			<Hint>{t("visitsHint")}</Hint>
+			<VisitTimetable
+				slots={tt.slots}
+				weekStart={tt.weekStart}
+				weeklyClosedDays={tt.weeklyClosedDays}
+				today={tt.today}
+			/>
+		</Card>
+	{/if}
 	<Grid cols="3" from="md" gap="4">
 		{#each data.months as m (m.month)}
 			{@const lead = m.days[0] ? weekPosition(m.days[0].date, data.weekStart) : 0}
@@ -230,6 +264,10 @@
 							</li>
 						{/each}
 					</ul>
+				{/if}
+				{@const monthVisits = exceptionsOf(m.month)}
+				{#if monthVisits.length > 0}
+					<VisitExceptions skips={monthVisits} compact testid="visits-{m.month}" />
 				{/if}
 				{#if monthDates.length > 0}
 					<ul class="space-y-1 text-sm" data-testid="dates-{m.month}">

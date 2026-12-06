@@ -7,7 +7,10 @@
      explained with what to do, never with a sound. "Annulla ultimo" undoes the last loan of the
      session, "Fine" closes it; after `ui.checkoutIdleSeconds` without activity the session closes
      by itself. A copy on loan read before a card is returned here and its borrower is chosen, as
-     if the card had been read: a pupil brings a book back and borrows the next at once (9.52). -->
+     if the card had been read: a pupil brings a book back and borrows the next at once (9.52).
+     With the visits of the classes on (9.70), `?visit=<class>` is the visit of a class: a banner
+     above the desk and the pupils, one button each, in place of today's activity (under the
+     session while a patron is chosen); the desk itself works as without it. -->
 <script lang="ts">
 	import DeskMessages from "#lib/components/circulation/DeskMessages.svelte";
 	import { resolve } from "$app/paths";
@@ -37,6 +40,11 @@
 	import PatronPanel from "#lib/components/circulation/PatronPanel.svelte";
 	import PinnedNotes from "#lib/components/notes/PinnedNotes.svelte";
 	import TodayActivity from "#lib/components/circulation/TodayActivity.svelte";
+	import ClassVisitPanel from "#lib/components/circulation/ClassVisitPanel.svelte";
+	import ClassVisitRoster from "#lib/components/circulation/ClassVisitRoster.svelte";
+	import { DeskVisit } from "#lib/components/circulation/class-visit.svelte.js";
+	import TodayVisits from "#lib/components/visits/TodayVisits.svelte";
+	import { classVisitsOn } from "#lib/ui/features.js";
 	import {
 		checkoutRefusal,
 		deskCameraTakes,
@@ -115,6 +123,12 @@
 		scanner?.focus();
 	}
 
+	// the visit of a class (9.70, `?visit=`): its pupils are read again after every operation
+	const visit = new DeskVisit({
+		classGroupId: () => data.visitClassId,
+		t: (key, params) => i18n.t(key, params),
+	});
+
 	const renewals = new Renewals({
 		t: (key, params) => i18n.t(key, params),
 		formatDate,
@@ -122,6 +136,7 @@
 		show,
 		focus: () => scanner?.focus(),
 		patronId: () => patronId,
+		after: () => visit.refresh(),
 	});
 
 	function selectPatron(id: number): void {
@@ -206,6 +221,7 @@
 		};
 		if (result.ok) {
 			session = [result.loan, ...session];
+			visit.refresh();
 			show(...lentMessages(result, ctx));
 		} else if (result.reason === "loan_limit_reached") {
 			limitPopup = checkoutRefusal(result, ctx);
@@ -220,6 +236,7 @@
 	 */
 	async function returnThenLend(itemId: number, title: string): Promise<void> {
 		const back = await checkin({ itemId });
+		visit.refresh();
 		const found = (t: string): DeskMessageData[] =>
 			back.kind !== "already_returned_today" && back.wasLost
 				? [deskMessage(i18n.t, "was_lost_now_found", { title: t })]
@@ -301,6 +318,7 @@
 		}
 		const r = await undoLastCheckout({ loanId: last.loanId, patronId });
 		session = session.slice(1);
+		visit.refresh();
 		show(deskMessage(i18n.t, "undo_done", r));
 	}
 
@@ -320,6 +338,16 @@
 		{/snippet}
 	</PageHeader>
 	<PinnedNotes notes={data.pinnedNotes} compact />
+	{#if data.visitClassId !== null}
+		<ClassVisitPanel
+			roster={visit.roster?.current}
+			failure={visit.failure}
+			printHref={visit.printHref}
+			deskHref={visit.deskHref}
+			closing={visit.closing}
+			onclose={() => void visit.close()}
+		/>
+	{/if}
 	<div class="grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
 		<div class="space-y-4 {patronId === null ? 'lg:col-span-2' : ''}">
 			<!-- as wide as a code or a name needs, not the whole column (owner) -->
@@ -430,9 +458,21 @@
 						</DividedList>
 					{/if}
 				</Card>
-			{:else}
+			{:else if data.visitClassId === null}
+				{#if classVisitsOn()}
+					<TodayVisits other link />
+				{/if}
 				<!-- what was lent and returned today, side by side under the field (owner) -->
 				<TodayActivity split />
+			{/if}
+			{#if visit.roster?.current && !visit.failure}
+				<!-- the pupils of the visiting class: in place of today's activity, then under the session -->
+				<ClassVisitRoster
+					pupils={visit.roster.current.pupils}
+					current={patronId}
+					wide={patronId === null}
+					onselect={selectPatron}
+				/>
 			{/if}
 		</div>
 		{#if patron?.current}

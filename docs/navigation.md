@@ -149,20 +149,23 @@ Each of its sections (quick actions, tiles, labels to print, stocktaking, instal
 dates of the calendar, loans due this week, today's loans) can be switched off from Aspetto e lingua (step 11.15). The tiles open
 the loans list, the overdues, the checkout and check-in desks, the print lists (patrons without a
 printed card), the census (patrons without a photo, when photos are required) and the label dialog
-(books without labels), the books to classify (only when there are some), and for administrators the open staff notes; while a stocktaking campaign is open, "Continua" opens the inventory. "Prossime date" (9.25) lists the notable dates of the next 30 days for every account, with "Apri il calendario" to `/calendar`.
+(books without labels), the books to classify (only when there are some), and for administrators the open staff notes; while a stocktaking campaign is open, "Continua" opens the inventory. "Prossime date" (9.25) lists the notable dates of the next 30 days for every account, with "Apri il calendario" to `/calendar`. While the visits of the classes are switched on (9.70), "Visite di oggi" lists the classes that come today to the accounts with `loans`, on the days one does: "Apri visita" opens the checkout desk on the class, "Orario delle visite" the page of the visits.
 
 ### 2.2 Prestiti (desk)
 
-The four desk pages, the wishlist and the calendar share the row of area tabs (`AreaTabs area="circulation"`).
+The four desk pages, the wishlist and the calendar share the row of area tabs (`AreaTabs area="circulation"`);
+the tab "Visite" is there only while the visits of the classes are switched on (`circulation.classVisits.enabled`,
+step 9.70).
 
 ```mermaid
 flowchart LR
     circ["/circulation"]:::loans -->|"redirect"| out
-    subgraph Desk["Area tabs: Prestiti · Restituzioni · Libri in prestito · Solleciti · Lista desideri · Calendario"]
+    subgraph Desk["Area tabs: Prestiti · Restituzioni · Libri in prestito · Solleciti · Visite (when on) · Lista desideri · Calendario"]
         out["Prestiti<br/>/circulation/checkout"]:::loans
         back["Restituzioni<br/>/circulation/checkin"]:::loans
         loans["Libri in prestito<br/>/circulation/loans"]:::loans
         over["Solleciti<br/>/circulation/overdues"]:::loans
+        vis["Visite<br/>/circulation/visits<br/>(only when switched on)"]:::loans
         wish["Lista desideri<br/>/wishlist"]:::loans
         calp["Calendario<br/>/calendar<br/>(any account reads it)"]:::loans
     end
@@ -175,6 +178,9 @@ flowchart LR
     back -->|"unknown code: Cerca per titolo"| cat
     out -. "Stampa ricevuta" .-> receipt["/print/receipt"]:::print
     out -. "Stampa promemoria" .-> ovp["/print/overdues"]:::print
+    vis -->|"Apri visita"| outv["/circulation/checkout?visit=[class]<br/>the desk with the class beside it"]:::loans
+    outv -->|"Chiudi visita"| out
+    outv -. "Stampa per l'insegnante" .-> ovp
     back -. "Stampa promemoria" .-> ovp
     over -. "Stampa" .-> ovp
     loans -->|"row (with patrons)"| pdet["/patrons/[id]"]:::patrons
@@ -190,7 +196,17 @@ The calendar (`/calendar`, steps 4.1 and 9.25) is readable by every account: the
 closures and the notable dates (readings, contest deadlines), the year chosen with the previous and next buttons. The
 accounts with `loans` add a date with "Nuova data" and open one from its month to edit or delete it (a dialog); the
 closures are changed only in Amministrazione → Configurazione → Calendario. An account without `loans`
-reaches it from the dashboard ("Apri il calendario") and sees no area tabs there.
+reaches it from the dashboard ("Apri il calendario") and sees no area tabs there. While the visits of the classes
+are switched on, the weekly timetable has a box over the months and the cancelled and moved visits are listed under
+theirs, for every account.
+
+The visits of the classes (`/circulation/visits`, step 9.70; 404 while they are switched off) are for the accounts
+with `loans`: the visits of today, each with "Apri visita" (and the choice of a class that is not on today's
+timetable), the weekly timetable, the cancelled and moved visits, the register of the visits made. Only the
+administrator sees "Aggiungi visita", opens a weekly visit to change or delete it, "Annulla o sposta una visita" and
+"Allinea le scadenze" (dialogs). "Apri visita" leads to the checkout desk with `?visit=<class>`: the desk as always,
+with the pupils of the class beside it (a click chooses the pupil), "Stampa per l'insegnante" and "Chiudi visita",
+which goes back to the plain desk.
 
 The wishlist (`/wishlist`, step 9.15) is open to `loans` or `catalog`: a desk account finds it in the desk tabs, a
 cataloguer without `loans` in the catalogue tabs (the page shows the tabs of the area it was reached from by
@@ -483,10 +499,11 @@ account. The test reads this table.
 | `/` | Dashboard | any (a loans-only account is sent to the checkout desk) | login, library logo |
 | `/about` | Informazioni | any | account menu, sidebar footer |
 | `/password` | Cambia password | any (the only page open while a password given by the administrator is still to change) | account menu; every page while the change is due |
-| `/circulation/checkout` | Prestiti (desk) | loans | sidebar, bottom bar, dashboard (Prestiti, tile), desk tabs, check-in (card scanned), login of a loans-only account |
+| `/circulation/checkout` | Prestiti (desk); with `?visit=<class>` the visit of a class (9.70) | loans | sidebar, bottom bar, dashboard (Prestiti, tile; Visite di oggi: Apri visita), desk tabs, check-in (card scanned), visits page (Apri visita), login of a loans-only account |
 | `/circulation/checkin` | Restituzioni (desk) | loans | desk tabs, dashboard (Restituzioni, tile), checkout (Vai a Restituzioni), class upgrade |
 | `/circulation/loans` | Libri in prestito | loans | desk tabs, dashboard tile |
 | `/circulation/overdues` | Solleciti | loans | desk tabs, dashboard tile |
+| `/circulation/visits` | Visite (only while `circulation.classVisits.enabled`) | loans (writing the timetable: admin) | desk tabs, dashboard (Visite di oggi: Orario delle visite), checkout (Orario delle visite) |
 | `/wishlist` | Lista desideri | loans or catalog | desk tabs; catalogue tabs for accounts with `catalog` and without `loans` |
 | `/calendar` | Calendario | any (writing: loans) | desk area tabs, dashboard (Prossime date: Apri il calendario) |
 | `/catalog` | Catalogo | loans, catalog, catalog.import or reports | sidebar, bottom bar, inventory tabs, record series badge, desks (Cerca per titolo), catalogue import |
@@ -541,7 +558,7 @@ account. The test reads this table.
 | `/print/cards/test` | Pagina di prova tessere | patrons | template previews |
 | `/print/labels/[kind]` | Etichette (sheet) | catalog | label dialog (record, catalogue, fast add, catalogue import, dashboard tile, print lists), template previews |
 | `/print/labels/calibration` | Pagina di prova etichette | catalog | template previews, stocks editor |
-| `/print/overdues` | Solleciti | loans | desks (Stampa promemoria), overdues, patron page |
+| `/print/overdues` | Solleciti | loans | desks (Stampa promemoria; Stampa per l'insegnante during a visit), overdues, patron page |
 | `/print/receipt` | Ricevuta di prestito | loans | checkout |
 | `/print/reports/[id]` | Report stampato | reports | report page |
 
@@ -565,6 +582,21 @@ flowchart LR
     E -->|"scan each book"| F["return recorded<br/>(late, found again…)"]
     F --> E
     E -->|"card scanned: Vai a Prestiti con questo utente"| C
+```
+
+### 4.1b The visit of a class (only while the visits are switched on)
+
+```mermaid
+flowchart LR
+    A["Dashboard (Visite di oggi)<br/>or Prestiti → Visite"] -->|"Apri visita"| B["/circulation/checkout?visit=[class]<br/>the pupils of the class beside the desk"]
+    B -->|"a pupil's returned book read"| C["book returned,<br/>the pupil chosen"]
+    B -->|"click on a pupil, or the card"| C
+    C -->|"scan the new book"| D["loan recorded<br/>(due at the next visit, when asked)"]
+    D -->|"Fine"| B
+    B -. "Stampa per l'insegnante" .-> P["/print/overdues<br/>late or due today"]
+    B -->|"Chiudi visita"| E["register: loans and returns of the visit"]
+    F["Administrator: Prestiti → Visite"] -->|"Aggiungi visita, Annulla o sposta una visita"| G["weekly timetable"]
+    G -->|"Allinea le scadenze"| H["open loans of the class<br/>moved to its visits"]
 ```
 
 ### 4.2 A new book, from the ISBN to the labels
@@ -644,7 +676,7 @@ flowchart LR
 flowchart LR
     A["Amministrazione"] -->|"Avanza di classe"| B["/admin/rollover"]
     B -->|"open loans first"| C["/circulation/checkin"]
-    B -->|"repeaters, leavers"| D["class upgrade applied"]
+    B -->|"repeaters, leavers"| D["class upgrade applied<br/>(the timetable of the visits emptied)"]
     D -->|"new first classes"| G["/admin/classes"]
     G --> E["/admin/imports/students"]
     E --> F["/census"]

@@ -55,6 +55,10 @@ predefinito** lo ripristina.
 I giorni di chiusura si impostano nel calendario: vedere [Impostare il calendario della
 scuola](set-the-calendar.md).
 
+Per le scuole in cui le classi vengono in biblioteca in giorni fissi, i prestiti degli alunni possono scadere alla visita
+della classe invece che dopo i giorni di prestito: l'impostazione è nel gruppo **Visite delle classi** della stessa
+pagina e si spiega in [Organizzare le visite delle classi](class-visits.md).
+
 ### Solleciti
 
 Il gruppo **Solleciti** regola i fogli dei libri in ritardo.
@@ -113,6 +117,7 @@ BiblioViva chiede una conferma prima di perderle.
 ## Pagine correlate
 
 - [Impostare il calendario della scuola](set-the-calendar.md)
+- [Organizzare le visite delle classi](class-visits.md)
 - [Configurazione](../screens/configuration.md)
 - [Stampare i solleciti](../../manual/guides/overdue-reminders.md)
 - [Primi passi dell'amministratore](../first-steps.md)

@@ -19,6 +19,7 @@ spiega.
 - [Restituire un libro](guides/return-a-book.md)
 - [Restituire un libro e prestarne subito un altro](guides/return-and-lend.md)
 - [Rinnovare un prestito](guides/renew-a-loan.md)
+- [Seguire la visita di una classe](guides/class-visit.md)
 - [Prestare a chi non ha la tessera con sé](guides/lend-without-card.md)
 - [Prestare o restituire una copia senza etichetta](guides/book-without-label.md)
 - [Controllare i libri in prestito](guides/open-loans.md)
@@ -61,8 +62,8 @@ spiega.
 
 - [Dashboard](screens/dashboard.md)
 - Banco prestiti: [Prestiti](screens/checkout.md), [Restituzioni](screens/checkin.md),
-  [Libri in prestito](screens/loans.md), [Solleciti](screens/overdues.md), [Lista desideri](screens/wishlist.md),
-  [Calendario](screens/calendar.md)
+  [Libri in prestito](screens/loans.md), [Solleciti](screens/overdues.md), [Visite](screens/visits.md),
+  [Lista desideri](screens/wishlist.md), [Calendario](screens/calendar.md)
 - Catalogo: [Catalogo](screens/catalog.md), [Scheda del libro](screens/book-record.md),
   [Nuovo libro](screens/new-book.md), [Da classificare](screens/to-classify.md), [Inventario](screens/inventory.md)
 - Utenti: [Utenti](screens/patrons.md), [Scheda dell'utente](screens/patron-record.md),

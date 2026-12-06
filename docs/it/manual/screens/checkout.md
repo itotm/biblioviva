@@ -7,7 +7,8 @@ pagina che si apre subito dopo l'accesso. Dagli altri account si raggiunge con *
 telefono nella barra in basso) o con il pulsante **Prestiti** della [dashboard](dashboard.md).
 
 La pagina fa parte del banco prestiti, che ha sei schede: **Prestiti**, **Restituzioni**, **Libri in prestito**,
-**Solleciti**, **Lista desideri** e **Calendario**. Per la procedura passo per passo vedere
+**Solleciti**, **Lista desideri** e **Calendario**; con le visite delle classi accese ce n'è una settima, **Visite**
+(vedere [Visita di una classe](#visita-di-una-classe)). Per la procedura passo per passo vedere
 [Prestare un libro](../guides/lend-a-book.md).
 
 <!-- figure: circulation/checkout-start | Prestiti prima di leggere la tessera: il campo dell'utente e i prestiti di oggi -->
@@ -23,6 +24,7 @@ La pagina fa parte del banco prestiti, che ha sei schede: **Prestiti**, **Restit
 1. [Messaggi del banco](#messaggi-del-banco): l'esito dell'ultima lettura.
 1. [Libri prestati adesso](#libri-prestati-adesso), con i pulsanti **Annulla ultimo**, **Stampa ricevuta** e **Fine**.
 1. [Scheda dell'utente](#scheda-dellutente).
+1. [Visita di una classe](#visita-di-una-classe), solo con le visite delle classi accese.
 
 ## Schede del banco
 
@@ -354,6 +356,34 @@ A destra del campo, per tutta l'operazione, la scheda mostra l'utente scelto:
 Questi pulsanti permettono di rinnovare senza passare dalla pagina di restituzione. Gli esiti sono descritti in
 [Conferme](#conferme) e [Rinnovi rifiutati](#rinnovi-rifiutati).
 
+## Visita di una classe
+
+Questa parte esiste solo quando l'amministratore ha acceso le visite delle classi, che di norma sono spente. Serve
+alle scuole in cui una classe alla volta viene in biblioteca con l'insegnante e il banco segue la classe. Per la
+procedura vedere [Seguire la visita di una classe](../guides/class-visit.md).
+
+Finché nessun utente è scelto, sotto il campo compare il riquadro **Visite di oggi**: le classi che vengono oggi, con
+l'orario, lo stato (**Da fare**, **In corso** o **Conclusa**) e il pulsante **Apri visita**, che diventa **Continua**
+per una visita già aperta e **Riapri** per una già conclusa. Per una classe che oggi non è in orario c'è **Altra
+classe**, con l'elenco delle classi, e accanto **Apri visita**. Il pulsante **Orario delle visite** porta alla pagina
+**Visite**.
+
+Con la visita aperta la pagina cambia così:
+
+- sopra il banco compare il riquadro «Visita della classe `<classe>`», con il numero degli alunni, quello dei libri da
+  riportare e, se ce ne sono, quello dei libri in ritardo;
+- il pulsante **Stampa per l'insegnante** apre in una nuova scheda la stampa dei prestiti della classe in ritardo o in
+  scadenza oggi;
+- il pulsante **Chiudi visita** chiude la visita, dice quanti prestiti e quante restituzioni ha avuto e riporta il banco
+  com'era;
+- sotto il campo, al posto di **Prestati oggi** e **Restituiti oggi**, stanno gli alunni della classe in ordine di
+  cognome, ciascuno in un pulsante che sceglie l'alunno, come la lettura della tessera. Il pulsante dice che cosa ha
+  l'alunno: «`<n>` da riportare», «`<n>` in ritardo», «restituito oggi», «preso oggi», oppure «niente da riportare»;
+  l'alunno scelto porta il segno «al banco». Con un utente scelto l'elenco passa sotto la scheda dell'operazione.
+
+Il resto del banco non cambia: i messaggi, la lettura del libro restituito che sceglie l'alunno, **Fine**. Un utente di
+un'altra classe si serve come sempre.
+
 ## Forzatura del prestito
 
 La finestra **Forzare il prestito?** si apre solo per l'amministratore, dopo **Forza (solo admin)** in un messaggio che
@@ -373,5 +403,6 @@ La finestra **Forzare il rinnovo?** funziona allo stesso modo per un rinnovo rif
 - [Prestare a chi non ha la tessera con sé](../guides/lend-without-card.md)
 - [Prestare o restituire una copia senza etichetta](../guides/book-without-label.md)
 - [Restituire un libro e prestarne subito un altro](../guides/return-and-lend.md)
+- [Seguire la visita di una classe](../guides/class-visit.md)
 - [Restituzioni](checkin.md)
 - [Libri in prestito](loans.md)

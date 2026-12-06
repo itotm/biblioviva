@@ -7,7 +7,8 @@ the page that opens right after signing in. From the other accounts it is reache
 the bottom bar on the phone) or with the **Loans** button of the [dashboard](dashboard.md).
 
 The page is part of the circulation desk, which has six tabs: **Loans**, **Returns**, **Books on loan**,
-**Overdue notices**, **Wishlist** and **Calendar**. For the step-by-step procedure see
+**Overdue notices**, **Wishlist** and **Calendar**; with the visits of the classes switched on there is a seventh,
+**Visits** (see [Visit of a class](#visit-of-a-class)). For the step-by-step procedure see
 [Lend a book](../guides/lend-a-book.md).
 
 <!-- figure: circulation/checkout-start | Loans before the card is read: the patron field and today's loans -->
@@ -23,6 +24,7 @@ The page is part of the circulation desk, which has six tabs: **Loans**, **Retur
 1. [Desk messages](#desk-messages): the result of the last scan.
 1. [Books lent now](#books-lent-now), with the buttons **Undo last**, **Print receipt** and **Done**.
 1. [Patron card](#patron-card).
+1. [Visit of a class](#visit-of-a-class), only with the visits of the classes switched on.
 
 ## Desk tabs
 
@@ -343,6 +345,33 @@ To the right of the field, for the whole operation, the card shows the chosen pa
 These buttons allow renewing without going through the returns page. The results are described in
 [Confirmations](#confirmations) and [Refused renewals](#refused-renewals).
 
+## Visit of a class
+
+This part exists only when the administrator has switched on the visits of the classes, which are off by default. It is
+for schools where one class at a time comes to the library with the teacher and the desk follows the class. For the
+procedure see [Follow the visit of a class](../guides/class-visit.md).
+
+While no patron is chosen, under the field the **Today's visits** panel appears: the classes that come today, with the
+time, the state (**To come**, **Under way** or **Closed**) and the **Open visit** button, which becomes **Continue** for
+a visit already open and **Reopen** for one already closed. For a class that is not on the timetable today there is
+**Another class**, with the list of the classes, and **Open visit** next to it. The **Visit timetable** button leads to
+the **Visits** page.
+
+With the visit open the page changes like this:
+
+- above the desk the panel “Visit of class `<class>`” appears, with the number of pupils, that of the books to bring
+  back and, if there are any, that of the late books;
+- the **Print for the teacher** button opens in a new tab the print of the class's loans that are late or due today;
+- the **Close visit** button closes the visit, says how many loans and how many returns it had and puts the desk back
+  as it was;
+- under the field, instead of **Lent today** and **Returned today**, are the pupils of the class in order of surname,
+  each in a button that chooses the pupil, like reading the card. The button says what the pupil has: “`<n>` to bring
+  back”, “`<n>` late”, “returned today”, “taken today”, or “nothing to bring back”; the chosen pupil carries the sign
+  “at the desk”. With a patron chosen the list moves below the operation card.
+
+The rest of the desk does not change: the messages, the reading of the returned book that chooses the pupil, **Done**. A
+patron of another class is served as always.
+
 ## Forcing a loan
 
 The window **Force the loan?** opens only for the administrator, after **Force (admin only)** in a message that allows
@@ -361,5 +390,6 @@ The window **Force the renewal?** works in the same way for a refused renewal: *
 - [Lend to a patron who does not have the card with them](../guides/lend-without-card.md)
 - [Lend or return a copy without a label](../guides/book-without-label.md)
 - [Return a book and lend another one at once](../guides/return-and-lend.md)
+- [Follow the visit of a class](../guides/class-visit.md)
 - [Returns](checkin.md)
 - [Books on loan](loans.md)

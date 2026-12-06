@@ -56,6 +56,11 @@
 			"ok": "A posto",
 			"warning": "Da guardare",
 			"error": "Da correggere"
+		},
+		"visit": {
+			"planned": "Da fare",
+			"open": "In corso",
+			"closed": "Conclusa"
 		}
 	},
 	"list": {

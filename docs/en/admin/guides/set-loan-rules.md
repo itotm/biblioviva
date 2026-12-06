@@ -53,6 +53,10 @@ restores it.
 
 The closing days are set in the calendar: see [Set the school calendar](set-the-calendar.md).
 
+For schools where the classes come to the library on fixed days, the pupils' loans can fall due at the visit of the class
+instead of after the loan days: the setting is in the **Class visits** group of the same page and is explained in
+[Organise the visits of the classes](class-visits.md).
+
 ### Overdue notices
 
 The **Overdue notices** group governs the sheets for overdue books.
@@ -110,6 +114,7 @@ BiblioViva asks for confirmation before losing them.
 ## Related pages
 
 - [Set the school calendar](set-the-calendar.md)
+- [Organise the visits of the classes](class-visits.md)
 - [Configuration](../screens/configuration.md)
 - [Print the overdue notices](../../manual/guides/overdue-reminders.md)
 - [Administrator first steps](../first-steps.md)
