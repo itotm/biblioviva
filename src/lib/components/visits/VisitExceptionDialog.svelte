@@ -176,7 +176,7 @@
 				{/each}
 			</Select>
 		</Field>
-		{#if days !== null && days.length === 0}
+		{#if days?.length === 0}
 			<Hint data-testid="visit-exception-no-days">{t("noDays")}</Hint>
 		{/if}
 		{#if chosen?.exception}

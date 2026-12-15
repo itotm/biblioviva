@@ -36,12 +36,7 @@
 	const current = $derived((href: string) => here !== null && areaOf(href) === here);
 	const coloured = $derived(data.areaStyle !== "none" && here !== null);
 	// the help button opens the page that explains the screen in sight (9.67)
-	const help = $derived(
-		helpHref(
-			data.docsBase,
-			helpTarget(page.route.id, page.params as Record<string, string>, here),
-		),
-	);
+	const help = $derived(helpHref(data.docsBase, helpTarget(page.route.id, page.params, here)));
 	// on a phone "Altro" stands for the areas behind it: it is highlighted when one is open (9.13, round 16)
 	const moreCurrent = $derived(moreItems.some((i) => current(i.href)));
 	const UserIcon = icons.patron;

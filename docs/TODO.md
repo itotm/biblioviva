@@ -186,6 +186,7 @@ list is cleared at a release, and a new one takes the next.
   do not say; ask AgID or a school's RTD, then update the page Accessibilità of the section Normativa.
 - [ ] Drizzle 1.0.0-rc.6 (and 1.0.0 when out): the integers of raw `sql` columns come back as `BigInt` under its
   `safeIntegers` reads; type them with `.mapWith(Number)` first, then move (50 unit tests fail on rc.6, PLAN.md §2).
-- [ ] TypeScript 7: waits until `svelte-check` and `@sveltejs/kit` accept it (their peer range stops at 6).
+- [ ] TypeScript 7: waits for 7.1 (`svelte-check` and `@sveltejs/kit` accept `^7.1.0`) and for `typescript-eslint`
+  (its peer range stops below 6.1).
 - [ ] At the next Raspberry Pi load test, measure again how long the print sheets wait with 10 users at once (the
   slowest took 60 s; the idle timeout is 120 s, [performance.md](performance.md)).

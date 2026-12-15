@@ -55,7 +55,7 @@ services:
             start_period: 30s
 
     cloudflared:
-        image: docker.io/cloudflare/cloudflared:2026.10.3
+        image: docker.io/cloudflare/cloudflared:2026.12.0
         # a remotely managed tunnel: its public hostname and its service (http://app:3000) are
         # set in Cloudflare's dashboard, the token is all the connector needs
         command: ["tunnel", "--no-autoupdate", "run"]

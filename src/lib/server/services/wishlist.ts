@@ -138,7 +138,7 @@ export function listWishes(db: DbOrTx, options: { q?: string; sort?: WishSort } 
 		.leftJoin(patron, eq(patron.id, wish.patronId))
 		.orderBy(...order)
 		.all()
-		.map((r) => toRow(r as Selected));
+		.map((r) => toRow(r));
 	const words = normalizeSearchText(options.q ?? "")
 		.split(" ")
 		.filter(Boolean);

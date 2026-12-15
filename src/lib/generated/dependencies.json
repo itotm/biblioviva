@@ -26,55 +26,55 @@
 		},
 		{
 			"name": "@fontsource-variable/inter",
-			"version": "5.3.0",
+			"version": "5.3.2",
 			"license": "OFL-1.1",
 			"homepage": "https://fontsource.org/fonts/inter"
 		},
 		{
 			"name": "@fontsource-variable/jetbrains-mono",
-			"version": "5.3.0",
+			"version": "5.3.1",
 			"license": "OFL-1.1",
 			"homepage": "https://fontsource.org/fonts/jetbrains-mono"
 		},
 		{
 			"name": "@lucide/svelte",
-			"version": "1.81.0",
+			"version": "1.92.0",
 			"license": "ISC",
 			"homepage": "https://lucide.dev"
 		},
 		{
 			"name": "@skeletonlabs/skeleton",
-			"version": "5.0.6",
+			"version": "5.0.7",
 			"license": "MIT",
 			"homepage": "https://github.com/skeletonlabs/skeleton"
 		},
 		{
 			"name": "@skeletonlabs/skeleton-svelte",
-			"version": "5.0.6",
+			"version": "5.0.7",
 			"license": "MIT",
 			"homepage": "https://github.com/skeletonlabs/skeleton"
 		},
 		{
 			"name": "@svar-ui/grid-locales",
-			"version": "2.7.6",
+			"version": "2.7.7",
 			"license": "MIT",
 			"homepage": "https://www.npmjs.com/package/@svar-ui/grid-locales"
 		},
 		{
 			"name": "@svar-ui/svelte-grid",
-			"version": "2.7.6",
+			"version": "2.7.7",
 			"license": "MIT",
 			"homepage": "https://svar.dev/svelte/datagrid/"
 		},
 		{
 			"name": "barcode-detector",
-			"version": "3.2.5",
+			"version": "3.2.6",
 			"license": "MIT",
 			"homepage": "https://github.com/Sec-ant/barcode-detector"
 		},
 		{
 			"name": "chart.js",
-			"version": "4.6.2",
+			"version": "4.6.3",
 			"license": "MIT",
 			"homepage": "https://www.chartjs.org"
 		},
@@ -92,7 +92,7 @@
 		},
 		{
 			"name": "fflate",
-			"version": "0.8.3",
+			"version": "0.8.4",
 			"license": "MIT",
 			"homepage": "https://101arrowz.github.io/fflate"
 		},
@@ -110,19 +110,19 @@
 		},
 		{
 			"name": "papaparse",
-			"version": "5.7.1",
+			"version": "5.7.2",
 			"license": "MIT",
 			"homepage": "https://www.papaparse.com/"
 		},
 		{
 			"name": "sveltekit-i18n",
-			"version": "3.4.1",
+			"version": "3.5.1",
 			"license": "MIT",
 			"homepage": "https://sveltekit-i18n.github.io"
 		},
 		{
 			"name": "valibot",
-			"version": "1.5.0",
+			"version": "1.6.0",
 			"license": "MIT",
 			"homepage": "https://valibot.dev"
 		}
@@ -142,7 +142,7 @@
 		},
 		{
 			"name": "@playwright/test",
-			"version": "1.65.1",
+			"version": "1.66.0",
 			"license": "Apache-2.0",
 			"homepage": "https://playwright.dev"
 		},
@@ -154,13 +154,13 @@
 		},
 		{
 			"name": "@sveltejs/kit",
-			"version": "3.4.1",
+			"version": "3.5.3",
 			"license": "MIT",
 			"homepage": "https://svelte.dev"
 		},
 		{
 			"name": "@sveltejs/vite-plugin-svelte",
-			"version": "7.3.2",
+			"version": "7.3.3",
 			"license": "MIT",
 			"homepage": "https://github.com/sveltejs/vite-plugin-svelte#readme"
 		},
@@ -190,13 +190,13 @@
 		},
 		{
 			"name": "@types/node",
-			"version": "26.6.11",
+			"version": "26.6.12",
 			"license": "MIT",
 			"homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/node"
 		},
 		{
 			"name": "@types/papaparse",
-			"version": "5.5.2",
+			"version": "5.5.3",
 			"license": "MIT",
 			"homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/papaparse"
 		},
@@ -226,13 +226,13 @@
 		},
 		{
 			"name": "eslint",
-			"version": "10.15.0",
+			"version": "10.17.0",
 			"license": "MIT",
 			"homepage": "https://eslint.org"
 		},
 		{
 			"name": "eslint-config-prettier",
-			"version": "10.1.8",
+			"version": "10.2.0",
 			"license": "MIT",
 			"homepage": "https://github.com/prettier/eslint-config-prettier#readme"
 		},
@@ -244,13 +244,13 @@
 		},
 		{
 			"name": "globals",
-			"version": "17.14.0",
+			"version": "17.15.0",
 			"license": "MIT",
 			"homepage": "https://github.com/sindresorhus/globals"
 		},
 		{
 			"name": "mermaid",
-			"version": "12.3.0",
+			"version": "12.4.1",
 			"license": "MIT",
 			"homepage": "https://github.com/mermaid-js/mermaid"
 		},
@@ -262,13 +262,13 @@
 		},
 		{
 			"name": "playwright",
-			"version": "1.65.1",
+			"version": "1.66.0",
 			"license": "Apache-2.0",
 			"homepage": "https://playwright.dev"
 		},
 		{
 			"name": "prettier",
-			"version": "3.10.1",
+			"version": "3.10.3",
 			"license": "MIT",
 			"homepage": "https://prettier.io"
 		},
@@ -286,13 +286,13 @@
 		},
 		{
 			"name": "svelte",
-			"version": "5.59.2",
+			"version": "5.61.1",
 			"license": "MIT",
 			"homepage": "https://svelte.dev"
 		},
 		{
 			"name": "svelte-check",
-			"version": "4.7.8",
+			"version": "4.8.1",
 			"license": "MIT",
 			"homepage": "https://github.com/sveltejs/language-tools#readme"
 		},
@@ -310,13 +310,13 @@
 		},
 		{
 			"name": "typescript-eslint",
-			"version": "8.74.0",
+			"version": "8.76.0",
 			"license": "MIT",
-			"homepage": "https://typescript-eslint.io/packages/typescript-eslint"
+			"homepage": "https://typescript-eslint.io/packages/typescript-eslint/"
 		},
 		{
 			"name": "vite",
-			"version": "8.4.0",
+			"version": "8.4.4",
 			"license": "MIT",
 			"homepage": "https://vite.dev"
 		},

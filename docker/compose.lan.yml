@@ -38,7 +38,7 @@ services:
     # optional second copy of the backups (Q35, ADR-049): `docker compose -f compose.lan.yml --profile offsite up -d`; by default into OFFSITE_DIR
     # (a second disk, a USB drive, a folder of the school's server), or any rclone destination
     offsite:
-        image: docker.io/rclone/rclone:1.75.2
+        image: docker.io/rclone/rclone:1.76.1
         profiles: ["offsite"]
         volumes:
             - ./backups:/backups:z

@@ -161,7 +161,7 @@
 		void goto(resolve(`cataloging/new?wish=${String(row.id)}`));
 	}
 
-	const columns: GridColumn[] = [
+	const columns: GridColumn[] = $derived([
 		{ id: "title", header: t("columns.title"), width: 240, flexgrow: 2 },
 		{ id: "author", header: t("columns.author"), width: 170, flexgrow: 1 },
 		{ id: "series", header: t("columns.series"), width: 170 },
@@ -171,7 +171,7 @@
 			: []),
 		{ id: "note", header: t("columns.note"), width: 200, flexgrow: 1 },
 		{ id: "createdAt", header: t("columns.createdAt"), width: 150 },
-	];
+	]);
 	const gridRows = $derived(
 		rows.map((r) => ({
 			id: r.id,

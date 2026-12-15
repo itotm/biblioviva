@@ -76,19 +76,15 @@ describe("copies of the built-in templates", () => {
 		cpSync(join("config", "cards", "templates", "default"), copy, { recursive: true });
 		const front = (): string => readFileSync(join(copy, "front.html"), "utf8");
 		expect(front()).toContain("photo_url");
-		expect(
-			upgradeShippedCopies(configDir, "config", SHIPPED as ShippedVersions, false),
-		).toContain("cards/default");
+		expect(upgradeShippedCopies(configDir, "config", SHIPPED, false)).toContain(
+			"cards/default",
+		);
 		expect(front()).not.toContain("photo_url");
-		expect(
-			upgradeShippedCopies(configDir, "config", SHIPPED as ShippedVersions, true),
-		).toContain("cards/default");
+		expect(upgradeShippedCopies(configDir, "config", SHIPPED, true)).toContain("cards/default");
 		expect(front()).toContain("photo_url");
 		// an edited copy stays as it is
 		writeFileSync(join(copy, "front.html"), `${front()}<!-- mine -->`);
-		expect(
-			upgradeShippedCopies(configDir, "config", SHIPPED as ShippedVersions, false),
-		).toEqual([]);
+		expect(upgradeShippedCopies(configDir, "config", SHIPPED, false)).toEqual([]);
 		expect(front()).toContain("<!-- mine -->");
 	});
 

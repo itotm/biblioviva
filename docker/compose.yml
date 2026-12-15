@@ -4,7 +4,7 @@
 # obtains and renews by itself. Settings come from `.env` next to this file (see `.env.example`).
 services:
     tailscale:
-        image: docker.io/tailscale/tailscale:v1.104.4
+        image: docker.io/tailscale/tailscale:v1.106.6
         hostname: biblioviva # → https://biblioviva.<tailnet>.ts.net
         environment:
             # a reusable, tagged auth key (or an OAuth client secret with the auth_keys scope)
@@ -65,7 +65,7 @@ services:
     # optional second copy of the backups (Q35, ADR-049): `docker compose --profile offsite up -d`; by default into OFFSITE_DIR
     # (a second disk, a USB drive, a folder of the school's server), or any rclone destination
     offsite:
-        image: docker.io/rclone/rclone:1.75.2
+        image: docker.io/rclone/rclone:1.76.1
         profiles: ["offsite"]
         volumes:
             - ./backups:/backups:z
